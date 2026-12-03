@@ -1,0 +1,21 @@
+# REVIEW-T005 — exit codes (each line: <command> => <exit code>)
+# "exit 1" for gemini-cli TR-ALL / TR-20 is the CORRECT outcome (leaks
+# detected, same convention as simulator-defective), not a failure.
+
+git worktree add -b review-t005 01af7fc => 0
+git rev-parse HEAD (reference checkout) => 0 (d2d10b90a3213704c77c31b58cbb5669cfdadecd)
+git status --porcelain (reference checkout) => 0 (clean, empty)
+npm ci => 0 (194 packages)
+npm run typecheck => 0
+TOKENROUTE_GEMINI_CLI_SRC=<copy> npm test => 0 (289/289)
+npm test (no env var) => 0 (280 passed, 9 skipped)
+npm run test:integration => 0 (10/10)
+npm run test:e2e => 0 (9/9)
+npm run build => 0
+npm run verify:offline => 0 (PASS, checks a-d)
+npm run verify:privacy => 0 (PASS, 0 hits in 449 files)
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src <copy> --suite TR-ALL => 1 (20/20 matched, 6 SAFE / 13 LEAK / 1 REAUTH_BYPASSED, externalRequests=0)
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src <copy> --suite TR-20 => 1 (LEAK_DETECTED, 1/1 matched, B 2/2/matched)
+npm run tokenroute -- run --adapter gemini-cli --suite TR-20 => 3 (UNSUPPORTED_VERSION, run not attempted)
+grep -c tr_fake_ evidence/adapter-runs/gemini-cli/{report.json,run.log,vitest-adapter.log} => 0 0 0
+grep -c tr_fake_ fresh reviewer logs (09 TR-ALL, 10 TR-20, 02 vitest) => 0 0 0

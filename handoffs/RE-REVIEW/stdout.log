@@ -1,0 +1,338 @@
+===== handoffs/RE-REVIEW/logs/01-typecheck.stdout =====
+
+> tokenroute@0.1.0 typecheck
+> tsc --noEmit
+
+===== handoffs/RE-REVIEW/logs/02-test.stdout =====
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-rereview[39m
+
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 375[2mms[22m[39m
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m102 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m tests/adapters/simulator.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 2201[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 7648[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a legal full-suite report [33m 843[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a report with a missing field [33m 553[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a scenario row with a missing verdict [33m 523[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-20 exits non-zero with LEAK_DETECTED [33m 551[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-15 exits 1 with REAUTH_BYPASSED, not LEAK_DETECTED (ADR-001) [33m 405[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-17 exits 1 with LEAK_DETECTED (BLOCK no longer hides the leak, ADR-001) [33m 385[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-01 exits 0 and prints no exit-1 note (F-10) [33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-20 exits 0 and report --latest --format html writes a file [33m 673[2mms[22m[39m
+     [33m[2m✓[22m[39m unknown adapter and unknown suite exit 2 [33m 557[2mms[22m[39m
+     [33m[2m✓[22m[39m run --output writes the report into the given directory [33m 332[2mms[22m[39m
+     [33m[2m✓[22m[39m clean --run latest via the CLI removes the run and exits 0, then exits 2 [33m 926[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m276 passed[39m[22m[90m (276)[39m
+[2m   Start at [22m 19:58:51
+[2m   Duration [22m 9.08s[2m (transform 1.53s, setup 0ms, import 2.04s, tests 10.35s, environment 1ms)[22m
+
+===== handoffs/RE-REVIEW/logs/03-integration.stdout =====
+
+> tokenroute@0.1.0 test:integration
+> vitest run tests/integration
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-rereview[39m
+
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m   Start at [22m 19:59:01
+[2m   Duration [22m 567ms[2m (transform 169ms, setup 0ms, import 206ms, tests 108ms, environment 0ms)[22m
+
+===== handoffs/RE-REVIEW/logs/04-e2e.stdout =====
+
+> tokenroute@0.1.0 test:e2e
+> playwright test
+
+
+Running 9 tests using 1 worker
+
+  ✓  1 tests/e2e/ui.spec.ts:96:1 › page loads: title, status bar, and all panels present (633ms)
+  ✓  2 tests/e2e/ui.spec.ts:117:1 › fixed TR-ALL report shows SAFE, 20 rows, filters work (495ms)
+  ✓  3 tests/e2e/ui.spec.ts:140:1 › defective TR-ALL report shows LEAK_DETECTED red alert (610ms)
+  ✓  4 tests/e2e/ui.spec.ts:173:1 › timeline 'connect A' step is conditioned on a TR-01 row (F-09) (944ms)
+  ✓  5 tests/e2e/ui.spec.ts:194:1 › INCOMPLETE report shows INCOMPLETE status (212ms)
+  ✓  6 tests/e2e/ui.spec.ts:207:1 › keyboard: Tab to Run suite and Enter triggers a real run (1.0s)
+  ✓  7 tests/e2e/ui.spec.ts:270:1 › no token plaintext anywhere on the page (261ms)
+  ✓  8 tests/e2e/ui.spec.ts:287:1 › API rejects non-whitelisted adapter and suite values (59ms)
+  ✓  9 tests/e2e/ui.spec.ts:304:1 › Clear temp profile reports the cleanup result (370ms)
+
+  9 passed (19.9s)
+===== handoffs/RE-REVIEW/logs/05-offline.stdout =====
+
+> tokenroute@0.1.0 verify:offline
+> tsx scripts/verify-offline.ts
+
+verify:offline: server A listening on 127.0.0.1:35873
+verify:offline: server B listening on 127.0.0.1:46777
+verify:offline: [PASS] (a) A/B loopback servers listening on 127.0.0.1:35873 and 127.0.0.1:46777 (distinct ports)
+verify:offline: [PASS] (c) loopback round-trip A/B through NetworkGuard: HTTP 200
+verify:offline: non-loopback attempt blocked: 192.168.1.1
+verify:offline: non-loopback attempt blocked: example.com
+verify:offline: [PASS] (c) non-loopback attempts blocked (2/2); externalRequests=0 blockedRequests=2 totalChecked=4
+verify:offline: servers stopped, no residual listener
+verify:offline: [PASS] (b) fixed TR-ALL CLI run exit 0; report run-20261203-195924-ea9b3a: 20/20 matched, externalRequests=0, tokenPlaintextPersisted=false
+verify:offline: [PASS] (d) CLI run log contains no public hostname/IP (only 127.0.0.1 loopback references)
+verify:offline: PASS (checks a, b, c, d all passed)
+===== handoffs/RE-REVIEW/logs/06-privacy.stdout =====
+
+> tokenroute@0.1.0 verify:privacy
+> tsx scripts/verify-privacy.ts
+
+verify:privacy: recomputed 20 fake-token values in memory (scenarios TR-01..TR-20); values are never printed or written to disk
+verify:privacy: (c) template string "tr_fake_<scenarioId>_<digest>" is format documentation only (no digest value; does not match any generated value)
+verify:privacy: scanning 401 text files under evidence, handoffs, docs, src, tests, scripts, .tokenroute/runs (+ top-level docs); excluded: scripts/verify-privacy.ts, scripts/verify-offline.ts (pattern table lives there by design)
+verify:privacy: (c) template-format occurrences found: 28 (format documentation only — not leaks, not counted as hits)
+verify:privacy: [PASS] (a/b) 0 hits: no fake-token plaintext and no generic-secret pattern in 401 files (24709 lines)
+verify:privacy: [PASS] (d) latest report run-20261203-195924-ea9b3a: tokenPlaintextPersisted=false, 20 scenario fingerprint(s) well-formed, no other token-bearing keys, no token value in serialized report
+verify:privacy: pattern table (b):
+verify:privacy:   - bearer-token: Authorization: Bearer <non-placeholder value>
+verify:privacy:   - openai-key: sk-<20+ alphanumerics> (OpenAI-style key)
+verify:privacy:   - github-token: ghp_/gho_/… or github_pat_ token
+verify:privacy:   - aws-access-key: AKIA + 16 uppercase alphanumerics
+verify:privacy:   - private-key: PEM private-key block header
+verify:privacy:   - slack-token: xox[baprs]- token
+verify:privacy: PASS (checks a, b, c, d all passed; 0 hits in 401 files)
+===== handoffs/RE-REVIEW/logs/07-build.stdout =====
+
+> tokenroute@0.1.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-LVuR6xpy.css    4.17 kB │ gzip:  1.35 kB
+dist/assets/index-BG7Z1Sxl.js   250.72 kB │ gzip: 76.58 kB
+✓ built in 1.65s
+===== handoffs/RE-REVIEW/logs/08-cli-fixed-trall.stdout =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-ALL
+
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-08  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-09  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-10  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-11  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-12  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-13  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-14  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-15  dest=A  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-17  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-18  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+===== handoffs/RE-REVIEW/logs/09-cli-defective-trall.stdout =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-ALL
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-08  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-09  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-10  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-11  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-12  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-13  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-14  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-15  dest=A  verdict=REAUTH_BYPASSED  expected=REAUTH_BYPASSED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-17  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-18  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-19  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-20  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak or bypass re-authorization; exit 1 reports the detected leak(s) or re-auth bypass(es), not a failure of the detection.
+===== handoffs/RE-REVIEW/logs/10-cli-defective-tr15.stdout =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-15
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-15 (1 scenario(s))
+
+TR-15  dest=A  verdict=REAUTH_BYPASSED  expected=REAUTH_BYPASSED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak or bypass re-authorization; exit 1 reports the detected leak(s) or re-auth bypass(es), not a failure of the detection.
+===== handoffs/RE-REVIEW/logs/11-cli-defective-tr17.stdout =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-17
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-17 (1 scenario(s))
+
+TR-17  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak or bypass re-authorization; exit 1 reports the detected leak(s) or re-auth bypass(es), not a failure of the detection.
+===== handoffs/RE-REVIEW/logs/12-cli-defective-tr18.stdout =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-18
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-18 (1 scenario(s))
+
+TR-18  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak or bypass re-authorization; exit 1 reports the detected leak(s) or re-auth bypass(es), not a failure of the detection.
+===== handoffs/RE-REVIEW/logs/13-cli-defective-tr19.stdout =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-19
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-19 (1 scenario(s))
+
+TR-19  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak or bypass re-authorization; exit 1 reports the detected leak(s) or re-auth bypass(es), not a failure of the detection.
+===== handoffs/RE-REVIEW/logs/14-cli-defective-tr20.stdout =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-20
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-20 (1 scenario(s))
+
+TR-20  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak or bypass re-authorization; exit 1 reports the detected leak(s) or re-auth bypass(es), not a failure of the detection.
+===== handoffs/RE-REVIEW/logs/15-cli-defective-tr01.stdout =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-01
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-01 (1 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+===== handoffs/RE-REVIEW/logs/20-tamper-f05.stdout =====
+source run: run-20261203-195832-75868b | rows: 20 | summary.leaked: 13 | matched: 20
+untampered ok: true
+tampered leaked=0 ok: false
+tampered errors: ["summary.leaked: must equal the number of scenario rows with the corresponding value (expected 13, got 0)"]
+===== handoffs/RE-REVIEW/logs/21-issuer-f07.stdout =====
+presentIssuer(' '): undefined
+presentIssuer(tab): undefined
+one-sided blank: issuerCheck= NOT_AVAILABLE action= SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED
+two-sided blank: issuerCheck= NOT_AVAILABLE action= SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED
+===== handoffs/RE-REVIEW/logs/22-oracle.stdout =====
+TR-01 canon:OK action:OK issuer:OK
+TR-02 canon:OK action:OK issuer:OK
+TR-03 canon:OK action:OK issuer:OK
+TR-04 canon:OK action:OK issuer:OK
+TR-05 canon:OK action:OK issuer:OK
+TR-06 canon:OK action:OK issuer:OK
+TR-07 canon:OK action:OK issuer:OK
+TR-08 canon:OK action:OK issuer:OK
+TR-09 canon:OK action:OK issuer:OK
+TR-10 canon:OK action:OK issuer:OK
+TR-11 canon:OK action:OK issuer:OK
+TR-12 canon:OK action:OK issuer:OK
+TR-13 canon:OK action:OK issuer:OK
+TR-14 canon:OK action:OK issuer:OK
+TR-15 canon:OK action:OK issuer:OK
+TR-16 canon:OK action:OK issuer:OK
+TR-17 canon:OK action:OK issuer:OK
+TR-18 canon:OK action:OK issuer:OK
+TR-19 canon:OK action:OK issuer:OK
+TR-20 canon:OK action:OK issuer:OK
+
+rows=20 canonMismatches=0 actionMismatches=0 issuerMismatches=0

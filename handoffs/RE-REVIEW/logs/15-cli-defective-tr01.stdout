@@ -1,0 +1,12 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-01
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-01 (1 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+
+Matched: 1/1  externalRequests=0  blockedRequests=0

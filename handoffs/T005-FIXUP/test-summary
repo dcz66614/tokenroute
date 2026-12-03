@@ -1,0 +1,16 @@
+# P038-T005 FIX-UP — test summary
+
+All commands run in `/home/hatch/workspace/projects/P038-tokenroute-t005/`
+on branch `t005`, Node v24.22.1 / npm 10.9.4 (same as the reviewer).
+Full logs in `handoffs/T005-FIXUP/logs/`.
+
+| Command | Result |
+|---|---|
+| `npm run typecheck` | exit 0 |
+| adapter tests, `TOKENROUTE_GEMINI_CLI_SRC=<gemini-copy>` | exit 0, **13/13 passed**; matrix line identical to before: TR-01…06 SAFE, TR-07…14 LEAK, TR-15 REAUTH_BYPASSED, TR-16…20 LEAK |
+| adapter tests, env var unset | exit 0, **4 passed, 9 skipped** (real-path suite skipped with the logged reason; the 4 no-checkout tests pass, including the missing-checkout `UNSUPPORTED_VERSION` assertion now using a random tmpdir path) |
+| `npm test` (full vitest, env var set) | exit 0, **289/289 passed** (7 files) |
+
+No test expectation changed; the only test change is the source of the
+missing-checkout path (random `os.tmpdir()` path, never created, instead of
+the builder worktree path). No adapter logic changed.

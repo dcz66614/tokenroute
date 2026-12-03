@@ -1,0 +1,30 @@
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-rereview[39m
+
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 375[2mms[22m[39m
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m102 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m tests/adapters/simulator.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 2201[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 7648[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a legal full-suite report [33m 843[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a report with a missing field [33m 553[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a scenario row with a missing verdict [33m 523[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-20 exits non-zero with LEAK_DETECTED [33m 551[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-15 exits 1 with REAUTH_BYPASSED, not LEAK_DETECTED (ADR-001) [33m 405[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-17 exits 1 with LEAK_DETECTED (BLOCK no longer hides the leak, ADR-001) [33m 385[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-01 exits 0 and prints no exit-1 note (F-10) [33m 322[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-20 exits 0 and report --latest --format html writes a file [33m 673[2mms[22m[39m
+     [33m[2m✓[22m[39m unknown adapter and unknown suite exit 2 [33m 557[2mms[22m[39m
+     [33m[2m✓[22m[39m run --output writes the report into the given directory [33m 332[2mms[22m[39m
+     [33m[2m✓[22m[39m clean --run latest via the CLI removes the run and exits 0, then exits 2 [33m 926[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m276 passed[39m[22m[90m (276)[39m
+[2m   Start at [22m 19:58:51
+[2m   Duration [22m 9.08s[2m (transform 1.53s, setup 0ms, import 2.04s, tests 10.35s, environment 1ms)[22m
+

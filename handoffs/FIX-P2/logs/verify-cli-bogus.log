@@ -1,0 +1,5 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter bogus --suite TR-ALL
+
+tokenroute: unknown adapter "bogus" (expected simulator or simulator-defective).

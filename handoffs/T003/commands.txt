@@ -1,0 +1,10 @@
+cd /home/hatch/workspace/projects/P038-tokenroute-t003
+git checkout -b t003-loopback-lab (pre-created worktree branch; HEAD 5dcd4ae)
+npm ci
+npm run test:integration -- loopback
+npm run verify:network-guard
+npm run typecheck
+npm test
+npx vitest run tests/integration --reporter=json
+git add src/fixtures/fake-token.ts src/lab/auth-simulator.ts src/lab/loopback-server.ts src/lab/request-capture.ts src/lab/network-guard.ts tests/integration/loopback.test.ts scripts/verify-network-guard.ts package.json
+git commit -m "P038-T003: loopback lab and fake tokens"

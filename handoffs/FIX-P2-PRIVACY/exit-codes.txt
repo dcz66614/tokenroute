@@ -1,0 +1,7 @@
+npm-ci=0
+vitest-baseline=0
+verify-privacy-baseline=0
+typecheck=0
+verify-privacy-after-fix=0
+vitest-after-fix=0
+verify-privacy-final=0

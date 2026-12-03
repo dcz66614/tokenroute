@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+tsconfig.tsbuildinfo
+
+# TokenRoute runtime temp profiles / reports
+.tokenroute/tmp/
+.tokenroute/
+release/
+
+# test artefacts
+test-results/
+playwright-report/
+coverage/
+
+# editor / OS
+.DS_Store
+*.log
+# ...but keep task handoff logs (required evidence)
+!handoffs/**/*.log

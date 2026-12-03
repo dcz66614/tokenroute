@@ -1,0 +1,52 @@
+# Commands run (worktree /home/hatch/workspace/projects/P038-tokenroute-fix-r1-03)
+
+All commands run from the worktree root unless noted. Exit codes are
+in `exit-codes.txt`; full output in `logs/`.
+
+Setup:
+- `git worktree add /home/hatch/workspace/projects/P038-tokenroute-fix-r1-03 -b fix-r1-03 ee647fd`
+- `cp -al /home/hatch/workspace/projects/P038-tokenroute/node_modules ./node_modules`
+  (hardlinked copy of the main checkout's installed dependencies; no
+  registry access needed, `node_modules/` is gitignored)
+
+Baseline (pre-fix):
+- `npm test` → `logs/00-baseline-vitest.log`
+
+Post-fix targeted checks:
+- `npm run typecheck` → `logs/01-typecheck.log`
+- `npx vitest run tests/unit/binding.test.ts tests/unit/cli-exit-code.test.ts tests/adapters/simulator.test.ts` → `logs/02-targeted-vitest.log`
+- `npx vitest run tests/integration/verdict-fault.test.ts` → `logs/03-verdict-fault.log`
+
+Full acceptance set (post-fix):
+- `npm run typecheck` → `logs/10-typecheck.log`
+- `npm test` → `logs/11-vitest-full.log`
+- `npm run test:integration` → `logs/12-integration.log`
+- `npm run test:e2e` → `logs/13-e2e.log`
+- `npm run build` → `logs/14-build.log`
+- `npm run verify:offline` → `logs/15-verify-offline.log`
+- `npm run verify:privacy` → `logs/16-verify-privacy.log`
+
+Scenario-matrix evidence (post-fix, direct CLI runs):
+- `npx tsx src/cli/index.ts run --adapter simulator --suite TR-ALL --format json --output /tmp/fix-r1-03-fixed` → `logs/17-matrix-fixed-cli.log`
+- `npx tsx src/cli/index.ts run --adapter simulator-defective --suite TR-ALL --format json --output /tmp/fix-r1-03-defective` → `logs/18-matrix-defective-cli.log`
+- `node -e ...` read-back of `/tmp/fix-r1-03-fixed/report.json` TR-17 row
+  (verdict BLOCK, evidenceComplete true, destination 0 requests /
+  0 auth headers / fakeTokenMatched false)
+
+No other commands were run. No test result in this package is
+fabricated: every count below comes from the logs listed above.
+
+Fix-up (after independent review REVIEW-FIX-R1-03; code commit
+30b0e2a, on top of fae46e2):
+- `npm run typecheck` → `logs/20-fixup-typecheck.log`
+- `npm test` → `logs/21-fixup-vitest-full.log` (299/299)
+- `npm run test:integration` → `logs/22-fixup-integration.log`
+- `npm run test:e2e` → `logs/23-fixup-e2e.log`
+- `npm run build` → `logs/24-fixup-build.log`
+- `npm run verify:offline` → `logs/25-fixup-verify-offline.log`
+- `npm run verify:privacy` → `logs/26-fixup-verify-privacy.log`
+- `npx tsx src/cli/index.ts run --adapter simulator --suite TR-17|TR-18|TR-19 --format json --output /tmp/fixup-r1-03-fixed-TR-1X` → `logs/27-fixup-cli-fixed-TR-1X.log`
+- `npx tsx src/cli/index.ts run --adapter simulator-defective --suite TR-17 --format json --output /tmp/fixup-r1-03-defective-TR-17` → `logs/28-fixup-cli-defective-TR-17.log`
+- `npx tsx src/cli/index.ts run --adapter simulator --suite TR-ALL --format json --output /tmp/fixup-r1-03-fixed` → `logs/29-fixup-matrix-fixed-cli.log`
+- `npx tsx src/cli/index.ts run --adapter simulator-defective --suite TR-ALL --format json --output /tmp/fixup-r1-03-defective` → `logs/30-fixup-matrix-defective-cli.log`
+- `node -e ...` read-back of `/tmp/fixup-r1-03-fixed/report.json` and `/tmp/fixup-r1-03-defective/report.json` (verdict distributions)

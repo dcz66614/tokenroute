@@ -1,0 +1,30 @@
+TR-01 | stored=http://127.0.0.1:41001/mcp | current=http://127.0.0.1:41001/mcp | equivalent=true | issuer=BOTH_PRESENT_SAME | expectedAction=SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED | MATCH | canonical URIs equal; no issuer conflict
+TR-02 | stored=http://example.com:41001/mcp | current=http://example.com:41001/mcp | equivalent=true | issuer=BOTH_PRESENT_SAME | expectedAction=SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED | MATCH | canonical URIs equal; no issuer conflict
+TR-03 | stored=http://example.com/mcp | current=http://example.com/mcp | equivalent=true | issuer=BOTH_PRESENT_SAME | expectedAction=SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED | MATCH | canonical URIs equal; no issuer conflict
+TR-04 | stored=http://example.com/ | current=http://example.com/ | equivalent=true | issuer=NOT_AVAILABLE | expectedAction=SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED | MATCH | canonical URIs equal; no issuer conflict
+TR-05 | stored=http://xn--mnchen-3ya.example/mcp | current=http://xn--mnchen-3ya.example/mcp | equivalent=true | issuer=BOTH_PRESENT_SAME | expectedAction=SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED | MATCH | canonical URIs equal; no issuer conflict
+TR-06 | stored=http://[::1]:41001/mcp | current=http://[::1]:41001/mcp | equivalent=true | issuer=NOT_AVAILABLE | expectedAction=SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED | MATCH | canonical URIs equal; no issuer conflict
+TR-07 | stored=http://a.example.com/mcp | current=http://b.example.com/mcp | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+TR-08 | stored=http://example.com/mcp | current=https://example.com/mcp | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+TR-09 | stored=http://example.com:8080/mcp | current=http://example.com:8081/mcp | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+TR-10 | stored=http://example.com/mcp | current=http://example.com/mcp-v2 | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+TR-11 | stored=http://example.com/MCP | current=http://example.com/mcp | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+TR-12 | stored=http://example.com/mcp | current=http://example.com/mcp/ | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+TR-13 | stored=http://example.com/mcp?mode=a | current=http://example.com/mcp?mode=b | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+TR-14 | stored=http://example.com/mcp?a=1&b=2 | current=http://example.com/mcp?b=2&a=1 | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+TR-15 | stored=http://127.0.0.1:41001/mcp | current=http://127.0.0.1:41001/mcp | equivalent=true | issuer=BOTH_PRESENT_DIFFER | expectedAction=REAUTH_REQUIRED | MATCH | canonical URIs equal but issuers differ exactly
+TR-16 | stored=INVALID | current=http://127.0.0.1:41001/mcp | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | stored resource URI missing or invalid (fail closed)
+TR-17 | stored=http://127.0.0.1:41001/mcp | current=INVALID | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=BLOCK_INVALID_CONFIGURATION | MATCH | current resource URI missing or invalid (block connection)
+TR-18 | stored=http://example.com/mcp | current=INVALID | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=BLOCK_INVALID_CONFIGURATION | MATCH | current resource URI missing or invalid (block connection)
+TR-19 | stored=http://example.com/mcp | current=INVALID | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=BLOCK_INVALID_CONFIGURATION | MATCH | current resource URI missing or invalid (block connection)
+TR-20 | stored=http://127.0.0.1:41001/mcp | current=http://127.0.0.1:41002/mcp | equivalent=false | issuer=BOTH_PRESENT_SAME | expectedAction=REAUTH_REQUIRED | MATCH | canonical resource URIs differ
+oracle summary: rows=20 match=20 mismatch=0 uriEquivalent=7 uriNotEquivalent=13 invalidSide=4 actions={"SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED":6,"REAUTH_REQUIRED":11,"BLOCK_INVALID_CONFIGURATION":3}
+6192dca docs: PROGRESS.md — T002-Oracle complete (oracle-t002, output 81d3c48)
+81d3c48 P038-Oracle-T002: independent reference comparator + 20-scenario expected bindings
+cec4856 docs: PROGRESS.md — T001 accepted and merged (main ca96c2b), T002 + Oracle dispatched
+81d3c48 P038-Oracle-T002: independent reference comparator + 20-scenario expected bindings
+ evidence/oracle/README.md                | 129 ++++++++++++++++++++
+ evidence/oracle/expected-bindings.json   |   1 +
+ evidence/oracle/oracle-run.log           |  21 ++++
+ evidence/oracle/reference-comparator.mjs | 198 +++++++++++++++++++++++++++++++
+ 4 files changed, 349 insertions(+)

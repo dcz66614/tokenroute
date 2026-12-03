@@ -1,0 +1,24 @@
+=== 01-typecheck ===
+
+=== 02-test ===
+
+=== 03-integration ===
+
+=== 04-e2e ===
+
+=== 05-offline ===
+
+=== 06-privacy ===
+
+=== 07-build ===
+
+=== 08-cli-fixed-trall ===
+
+=== 09-cli-defective-tr20 ===
+
+=== 10-cli-gemini ===
+tokenroute: adapter gemini-cli is unsupported in this build (T005 held): UNSUPPORTED_VERSION — no gemini-cli adapter is wired yet, and the run was not attempted.
+
+=== 11-cli-bogus ===
+tokenroute: unknown adapter "bogus" (expected simulator or simulator-defective).
+

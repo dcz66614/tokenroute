@@ -1,0 +1,10 @@
+leftover profile exists before mount: true
+mounted
+CLI clean exit (mounted, deletion fails): 2
+CLI clean stderr: tokenroute: clean failed: EBUSY: resource busy or locked, rmdir '/home/hatch/workspace/projects/P038-tokenroute-review-p2-cleanup/.tokenroute/tmp/tr-profile-reviewprobe'
+profile still exists: true
+unmounted
+profile exists after unmount: true
+credential survives: true
+probe done; mounts remaining:
+(none)

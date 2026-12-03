@@ -1,0 +1,14 @@
+# P038 FIX-P2-DOCS — Exit codes
+
+All commands exit 0 unless noted. No command was refused; no execution-risk refusal occurred (only the usual notice text, judged by actual exit code/output per task instructions).
+
+- worktree add (fix-p2-docs @ c85bcd2): 0
+- git rev-parse / log / merge-base --is-ancestor checks (61f5a1a in base; 6f1e64f in base; c85bcd2 ancestor of main HEAD 4e0d5a6): 0
+- reads (README, PROGRESS, run-exit-code.ts, review docs, rebase test-summary): 0
+- greps (exit-code mapping, stale numbers, stale phrases, T005 status): 0 (grep "暂缓|仍在跑|待主聊接手" after edits: exit 1 = zero remaining matches, as intended)
+- `git diff --name-only 6f1e64f..c85bcd2 | grep -E "^(src|tests)/"`: exit 1 = no src/tests files changed between rebase and base (intended; confirms the 312 count carries over)
+- unzip -l / unzip -o to /tmp (frozen ZIP inspection, read-only): 0 (one `unzip` pattern `tokenroute/release/*` matched nothing — the ZIP has no release/ entries, as documented in the manifest; not an error)
+- `git diff release/`: 0, empty output (frozen package untouched)
+- `git diff --stat` (pre-commit): 0 — 2 files, README.md 18 lines, PROGRESS.md 27 lines
+- `git commit` (doc changes): 0 → d1fbd4c3a06f1f28bbc5faadb28f1a91ad590d7a
+- No test commands were run: none required — no code changed (docs only). Test-count claims were verified by reading `handoffs/T005-REBASE/test-summary.md` (see test-summary.md).

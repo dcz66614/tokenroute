@@ -1,0 +1,23 @@
+# P038-T005 FIX-UP — Re-review commands run
+
+All in `/home/hatch/workspace/projects/P038-tokenroute-review-t005-fixup/`
+on branch `review-t005-fixup` unless noted.
+
+git worktree add -b review-t005-fixup /home/hatch/workspace/projects/P038-tokenroute-review-t005-fixup cf84a025088ec0d00fa81b03b33122f63da33577
+git diff 01af7fc..cf84a02 --stat
+git diff 01af7fc..8a82ea3 --stat
+git diff 8a82ea3..4b1d44d --stat
+git diff 4b1d44d..cf84a02 --stat
+git diff 01af7fc..cf84a02 -- src/adapters/gemini-cli/index.ts README.md tests/adapters/gemini-cli.test.ts handoffs/T005/changed-files.txt handoffs/T005/output-commit.txt
+grep -rn "P038-tokenroute-t005" tests/ ; echo "grep exit: $?"
+grep -rn "not safe for concurrent" src/adapters/gemini-cli/index.ts README.md
+grep -n "GEMINI_CLI_HOME" src/adapters/gemini-cli/index.ts
+grep -rn "tokenroute-no-such-checkout" --exclude-dir=.git --exclude-dir=node_modules .
+grep -rn "FULL_CLI_E2E" src/adapters/gemini-cli/index.ts tests/adapters/gemini-cli.test.ts README.md
+npm ci --legacy-peer-deps
+npm run typecheck
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npx vitest run tests/adapters/gemini-cli.test.ts
+npx vitest run tests/adapters/gemini-cli.test.ts
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm test
+ls ~/.gemini/mcp-oauth-tokens.json
+git -C /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy rev-parse HEAD

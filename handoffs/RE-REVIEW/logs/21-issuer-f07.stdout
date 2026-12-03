@@ -1,0 +1,4 @@
+presentIssuer(' '): undefined
+presentIssuer(tab): undefined
+one-sided blank: issuerCheck= NOT_AVAILABLE action= SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED
+two-sided blank: issuerCheck= NOT_AVAILABLE action= SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED

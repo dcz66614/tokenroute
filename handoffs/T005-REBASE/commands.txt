@@ -1,0 +1,35 @@
+# P038-T005 REBASE — Commands (run in the rebased worktree unless noted)
+
+Worktree: /home/hatch/workspace/projects/P038-tokenroute-t005-rebased
+Branch: t005-rebased. Node v24.22.1, npm 10.9.4.
+
+## Setup / rebase
+
+- git worktree add -b t005-rebased /home/hatch/workspace/projects/P038-tokenroute-t005-rebased cf84a025088ec0d00fa81b03b33122f63da33577
+- GIT_EDITOR=true git rebase 7eda4d3f81812705735a19439b4bebd799829a82
+- git diff ee647fd..cf84a02 --stat ; git diff 7eda4d3..HEAD --stat (equivalence, §2 of handoff.md)
+- Per-file equivalence loops (see handoff.md §2 for the exact commands).
+
+## Verification (logs in handoffs/T005-REBASE/logs/)
+
+- npm ci
+- npm run typecheck
+- TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm test
+- env -u TOKENROUTE_GEMINI_CLI_SRC npm test
+- npm run test:integration
+- npm run test:e2e
+- npm run build
+- npm run verify:offline
+- npm run verify:privacy
+- npm run tokenroute -- run --adapter simulator --suite TR-ALL
+- npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL
+- npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy --suite TR-ALL
+- npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy --suite TR-20
+- npm run tokenroute -- run --adapter gemini-cli --suite TR-20
+
+## Reference / copy integrity (read-only checks, no writes)
+
+- cd /home/hatch/workspace/test-targets/gemini-cli && git rev-parse HEAD && git status --porcelain
+- cd /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy && git rev-parse HEAD && git status --porcelain
+- grep -rn FULL_CLI_E2E src/ tests/ README.md evidence/ docs/
+- ls ~/.gemini/mcp-oauth-tokens.json ; echo "GEMINI_CLI_HOME=${GEMINI_CLI_HOME:-<unset>}"

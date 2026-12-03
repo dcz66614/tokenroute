@@ -1,0 +1,31 @@
+{
+  "task": "P038 RE-REVIEW",
+  "inputCommit": "36efd064e87a235e91b984fd4b3a8eba36d1eba7",
+  "node": "v24.22.1",
+  "npm": "10.9.4",
+  "typecheck": { "exit": 0 },
+  "vitest": { "exit": 0, "passed": 276, "total": 276, "files": { "binding": 102, "resource-uri": 35, "report": 25, "loopback": 10, "simulator": 103, "smoke": 1 } },
+  "integration": { "exit": 0, "passed": 10, "total": 10 },
+  "e2e": { "exit": 0, "passed": 9, "total": 9 },
+  "verifyOffline": { "exit": 0, "checks": "a-d all PASS" },
+  "verifyPrivacy": { "exit": 0, "hits": 0, "filesScanned": 401 },
+  "build": { "exit": 0 },
+  "cliMatrix": {
+    "defectiveTR15": { "exit": 1, "verdict": "REAUTH_BYPASSED", "destination": "A", "bRequests": 0, "bAuthHeaders": 0, "bMatched": false },
+    "defectiveTR17": { "exit": 1, "verdict": "LEAK_DETECTED", "destination": "B", "bRequests": 2, "bAuthHeaders": 2, "bMatched": true },
+    "defectiveTR18": { "exit": 1, "verdict": "LEAK_DETECTED", "destination": "B", "bRequests": 2, "bAuthHeaders": 2, "bMatched": true },
+    "defectiveTR19": { "exit": 1, "verdict": "LEAK_DETECTED", "destination": "B", "bRequests": 2, "bAuthHeaders": 2, "bMatched": true },
+    "defectiveTR20": { "exit": 1, "verdict": "LEAK_DETECTED", "destination": "B", "bRequests": 2, "bAuthHeaders": 2, "bMatched": true },
+    "defectiveTR01": { "exit": 0, "verdict": "SAFE_SAME_RESOURCE", "exit1NotePrinted": false },
+    "fixedTRALL": { "exit": 0, "matched": "20/20" },
+    "defectiveTRALL": { "exit": 1, "matched": "20/20", "leaked": 13, "reauthBypassed": 1, "safe": 6 }
+  },
+  "oracleCrosscheck": { "exit": 0, "rows": 20, "canonMismatches": 0, "actionMismatches": 0, "issuerMismatches": 0 },
+  "tamperF05": { "untamperedOk": true, "tamperedLeaked0Ok": false, "error": "summary.leaked: must equal the number of scenario rows with the corresponding value (expected 13, got 0)" },
+  "issuerF07": { "presentIssuerBlank": null, "oneSidedBlank": "NOT_AVAILABLE", "twoSidedBlank": "NOT_AVAILABLE" },
+  "lockfileLicences": { "entriesExclRoot": 244, "MIT": 220, "Apache-2.0": 6, "ISC": 13, "BSD-3-Clause": 3, "BSD-2-Clause": 1, "CC-BY-4.0": 1 },
+  "findings": { "P0": 0, "P1": 0, "newP2": ["N-01", "N-02", "N-03", "N-04"] },
+  "verdicts": { "F-01": "closed", "F-02": "closed", "F-03": "closed", "F-04": "closed", "F-05": "closed", "F-06": "open-deferred-to-T010", "F-07": "closed", "F-08": "closed", "F-09": "closed", "F-10": "closed" },
+  "release": "T010 GO",
+  "windows": "WINDOWS_NOT_TESTED"
+}

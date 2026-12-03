@@ -1,0 +1,12 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-20
+
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-20 (1 scenario(s))
+
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 1/1  externalRequests=0  blockedRequests=0

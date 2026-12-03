@@ -1,0 +1,13 @@
+README.md
+handoffs/T005-FIXUP/commands.txt
+handoffs/T005-FIXUP/exit-codes.txt
+handoffs/T005-FIXUP/handoff.md
+handoffs/T005-FIXUP/input-commit.txt
+handoffs/T005-FIXUP/logs/01-typecheck.log
+handoffs/T005-FIXUP/logs/02-adapter-with-env.log
+handoffs/T005-FIXUP/logs/03-adapter-no-env.log
+handoffs/T005-FIXUP/logs/04-full-vitest.log
+handoffs/T005-FIXUP/task-card.md
+handoffs/T005-FIXUP/test-summary
+src/adapters/gemini-cli/index.ts
+tests/adapters/gemini-cli.test.ts

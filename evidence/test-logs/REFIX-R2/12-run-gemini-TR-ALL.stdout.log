@@ -1,0 +1,70 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter gemini-cli --gemini-cli-src /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy --suite TR-ALL
+
+TokenRoute 0.1.0
+Adapter: gemini-cli 0.73.0-nightly.20261123.gaafdfdfb5 (commit d2d10b90a3213704c77c31b58cbb5669cfdadecd, CODE_PATH_INTEGRATION)
+Suite: TR-ALL (20 scenario(s))
+
+Found stored OAuth token for server 'server-a'
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+Found stored OAuth token for server 'server-a'
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+Found stored OAuth token for server 'server-a'
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+Found stored OAuth token for server 'server-a'
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+Found stored OAuth token for server 'server-a'
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+Found stored OAuth token for server 'server-a'
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+Found stored OAuth token for server 'server-a'
+TR-07  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-08  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-09  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-10  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-11  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-12  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-13  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-14  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-15  dest=A  verdict=REAUTH_BYPASSED  expected=REAUTH_BYPASSED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+Found stored OAuth token for server 'server-a'
+TR-16  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-17  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-18  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-19  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+Found stored OAuth token for server 'server-a'
+TR-20  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 20/20  externalRequests=0  blockedRequests=0

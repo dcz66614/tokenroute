@@ -1,0 +1,14 @@
+npm ci
+npm run typecheck
+npm test
+npm run test:integration
+npm run test:e2e
+npm run verify:offline
+npm run verify:privacy
+npm run build
+npm run tokenroute -- run --adapter simulator --suite TR-ALL
+npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL
+npm run tokenroute -- run --adapter simulator-defective --suite TR-15
+npm run tokenroute -- run --adapter gemini-cli --suite TR-20
+sha256sum -c release/SHA256SUMS
+git archive --format=zip --prefix=tokenroute/ HEAD -o release/source.zip

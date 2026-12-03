@@ -1,0 +1,14 @@
+# FIX-P2-PRIVACY 运行过的命令（按执行顺序；退出码见 exit-codes.txt）
+
+cd /home/hatch/workspace/projects/P038-tokenroute-fix-p2-privacy
+git worktree add -b fix-p2-privacy /home/hatch/workspace/projects/P038-tokenroute-fix-p2-privacy c85bcd2538afa52eb8857e02a8398cb2f6efeed7
+npm ci
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm test   # 基线（修前），312/312
+npm run verify:privacy   # 基线（修前），570 文件、0 命中
+npm run typecheck   # 修后，exit 0
+npm run verify:privacy   # 修后，581 文件、0 命中
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm test   # 修后，312/312
+grep -r "tr_fake_TR-" <scanned set>   # 混凝土值前缀核查，见 handoff.md（2 行均为 `tr_fake_TR-…` 省略号 pattern 文档，非值）
+grep -rE "tr_fake_[A-Za-z0-9][A-Za-z0-9_-]{0,31}_[0-9a-f]{16}" <scanned set>   # 混凝土值形态核查，0 命中
+grep -r "tr_fake_" <scanned set>   # 字面核查，67 行，见 handoff.md（全为模板串/生成器/正则/E2E 断言/门禁日志，零混凝土值）
+npm run verify:privacy   # 终跑（交接包写完后，含全部交接文件），见 logs/05-privacy-final.log

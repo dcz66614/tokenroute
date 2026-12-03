@@ -1,0 +1,23 @@
+# P038-T007 commands (run in ~/workspace/projects/P038-tokenroute-t007 unless noted)
+# Exit codes for the four acceptance commands are in exit-codes.txt;
+# their combined output is in stdout.log / stderr.log.
+
+npm ci
+npm test
+npm run tokenroute -- run --adapter simulator --suite TR-20 --format json
+npm run tokenroute -- run --adapter simulator --suite TR-ALL --format json
+npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL --format json
+npm run typecheck
+npm run build
+npm run tokenroute -- ui --port 4173
+curl -s http://127.0.0.1:4173/api/reports/latest
+curl -s -X POST http://127.0.0.1:4173/api/run -H 'content-type: application/json' -d '{"adapter":"gemini-cli","suite":"TR-ALL"}'
+curl -s -X POST http://127.0.0.1:4173/api/run -H 'content-type: application/json' -d '{"adapter":"simulator","suite":"TR-99"}'
+curl -s -X POST http://127.0.0.1:4173/api/run -H 'content-type: application/json' -d '{"adapter":"simulator","suite":"TR-20"}'
+curl -s -X POST http://127.0.0.1:4173/api/clean -H 'content-type: application/json' -d '{}'
+npm run test:e2e -- ui
+npx tsx scripts/derive-incomplete-report.ts <SAFE_RUN_ID>
+npx tsx scripts/capture-ui-screenshots.ts
+node -e "<token-plaintext scan over the 20 real fake-token values, worktree-wide>"
+git status --short
+git diff --name-only HEAD

@@ -1,0 +1,30 @@
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t008[39m
+
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 387[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m tests/adapters/simulator.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 2401[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 6668[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a legal full-suite report [33m 644[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a report with a missing field [33m 366[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a scenario row with a missing verdict [33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects wrong types and wrong literals, never coercing them [33m 458[2mms[22m[39m
+     [33m[2m✓[22m[39m writes 20 complete scenario rows and reads them back [33m 378[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to write when the serialized report contains a token [33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-20 exits non-zero with LEAK_DETECTED [33m 548[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-20 exits 0 and report --latest --format html writes a file [33m 661[2mms[22m[39m
+     [33m[2m✓[22m[39m unknown adapter and unknown suite exit 2 [33m 592[2mms[22m[39m
+     [33m[2m✓[22m[39m run --output writes the report into the given directory [33m 348[2mms[22m[39m
+     [33m[2m✓[22m[39m clean --run latest via the CLI removes the run and exits 0, then exits 2 [33m 919[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m264 passed[39m[22m[90m (264)[39m
+[2m   Start at [22m 19:24:11
+[2m   Duration [22m 8.02s[2m (transform 1.41s, setup 0ms, import 2.08s, tests 9.59s, environment 1ms)[22m
+

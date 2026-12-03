@@ -1,0 +1,14 @@
+# Commands executed (Oracle-T002, all in ~/workspace/projects/P038-tokenroute unless noted)
+# Exit codes recorded in exit-codes.txt; full outputs in stdout.log / stderr.log
+# (stdout.log holds the final self-check rerun + git log/show; earlier command
+# outputs were inspected inline and are summarised in handoff.md §6.)
+
+1. git status --short && git log --oneline -3 && git branch --show-current; ls; cat PROGRESS.md | head -80
+2. git checkout -b oracle-t002 && node -v && node -e '<WHATWG URL probe: scheme/host case, default port, root path, IDN/punycode, IPv6 expanded/compressed, query order, bare #, userinfo, unparsable, ftp>'
+3. node evidence/oracle/reference-comparator.mjs > evidence/oracle/oracle-run.log 2> /tmp/oracle-stderr.txt
+4. git status --short && git diff --stat && git add evidence/oracle && git status --short && git commit -m "P038-Oracle-T002: independent reference comparator + 20-scenario expected bindings" && git log --oneline -2 && git rev-parse HEAD
+5. git status --short; git check-ignore -v evidence/oracle/oracle-run.log; git log --oneline -1; ls evidence/oracle/
+6. git add -f evidence/oracle/oracle-run.log && git commit --amend --no-edit && git log --oneline -1 && git show --stat --oneline HEAD && git status --short
+7. git add PROGRESS.md && git commit -m "docs: PROGRESS.md — T002-Oracle complete (oracle-t002, output 81d3c48)" && git log --oneline -3 && git rev-parse HEAD && git status --short
+8. node evidence/oracle/reference-comparator.mjs > handoffs/Oracle-T002/stdout.log 2> handoffs/Oracle-T002/stderr.log; git --no-pager log --oneline -3 >> handoffs/Oracle-T002/stdout.log; git --no-pager show --stat --oneline 81d3c48 >> handoffs/Oracle-T002/stdout.log; git --no-pager diff --name-only cec4856..6192dca > handoffs/Oracle-T002/changed-files.txt
+9. git add handoffs/Oracle-T002 && git commit -m "P038-Oracle-T002: handoff package" (handoff commit recorded in handoff.md §8 after commit)

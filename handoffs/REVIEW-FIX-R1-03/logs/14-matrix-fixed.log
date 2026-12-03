@@ -1,0 +1,47 @@
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit unknown, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-08  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-09  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-10  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-11  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-12  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-13  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-14  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-15  dest=A  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-17  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-18  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+Report: /tmp/review-r1-03/fixed-all/report.json

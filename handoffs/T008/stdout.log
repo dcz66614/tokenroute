@@ -1,0 +1,404 @@
+===== 01-typecheck.log =====
+
+> tokenroute@0.1.0 typecheck
+> tsc --noEmit
+
+
+===== 02-test.log =====
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t008[39m
+
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 387[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 89[2mms[22m[39m
+ [32m✓[39m tests/adapters/simulator.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 2401[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 6668[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a legal full-suite report [33m 644[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a report with a missing field [33m 366[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a scenario row with a missing verdict [33m 428[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects wrong types and wrong literals, never coercing them [33m 458[2mms[22m[39m
+     [33m[2m✓[22m[39m writes 20 complete scenario rows and reads them back [33m 378[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to write when the serialized report contains a token [33m 302[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-20 exits non-zero with LEAK_DETECTED [33m 548[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-20 exits 0 and report --latest --format html writes a file [33m 661[2mms[22m[39m
+     [33m[2m✓[22m[39m unknown adapter and unknown suite exit 2 [33m 592[2mms[22m[39m
+     [33m[2m✓[22m[39m run --output writes the report into the given directory [33m 348[2mms[22m[39m
+     [33m[2m✓[22m[39m clean --run latest via the CLI removes the run and exits 0, then exits 2 [33m 919[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m264 passed[39m[22m[90m (264)[39m
+[2m   Start at [22m 19:24:11
+[2m   Duration [22m 8.02s[2m (transform 1.41s, setup 0ms, import 2.08s, tests 9.59s, environment 1ms)[22m
+
+
+===== 03-test-integration.log =====
+
+> tokenroute@0.1.0 test:integration
+> vitest run tests/integration
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t008[39m
+
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 19:24:20
+[2m   Duration [22m 481ms[2m (transform 125ms, setup 0ms, import 187ms, tests 87ms, environment 0ms)[22m
+
+
+===== 04-test-e2e.log =====
+
+> tokenroute@0.1.0 test:e2e
+> playwright test
+
+
+Running 8 tests using 1 worker
+
+  ✓  1 tests/e2e/ui.spec.ts:83:1 › page loads: title, status bar, and all panels present (327ms)
+  ✓  2 tests/e2e/ui.spec.ts:104:1 › fixed TR-ALL report shows SAFE, 20 rows, filters work (483ms)
+  ✓  3 tests/e2e/ui.spec.ts:127:1 › defective TR-ALL report shows LEAK_DETECTED red alert (420ms)
+  ✓  4 tests/e2e/ui.spec.ts:156:1 › INCOMPLETE report shows INCOMPLETE status (282ms)
+  ✓  5 tests/e2e/ui.spec.ts:169:1 › keyboard: Tab to Run suite and Enter triggers a real run (1.1s)
+  ✓  6 tests/e2e/ui.spec.ts:228:1 › no token plaintext anywhere on the page (290ms)
+  ✓  7 tests/e2e/ui.spec.ts:245:1 › API rejects non-whitelisted adapter and suite values (33ms)
+  ✓  8 tests/e2e/ui.spec.ts:262:1 › Clear temp profile reports the cleanup result (360ms)
+
+  8 passed (18.0s)
+
+===== 05-verify-offline.log =====
+
+> tokenroute@0.1.0 verify:offline
+> tsx scripts/verify-offline.ts
+
+verify:offline: server A listening on 127.0.0.1:42459
+verify:offline: server B listening on 127.0.0.1:36001
+verify:offline: [PASS] (a) A/B loopback servers listening on 127.0.0.1:42459 and 127.0.0.1:36001 (distinct ports)
+verify:offline: [PASS] (c) loopback round-trip A/B through NetworkGuard: HTTP 200
+verify:offline: non-loopback attempt blocked: 192.168.1.1
+verify:offline: non-loopback attempt blocked: example.com
+verify:offline: [PASS] (c) non-loopback attempts blocked (2/2); externalRequests=0 blockedRequests=2 totalChecked=4
+verify:offline: servers stopped, no residual listener
+verify:offline: [PASS] (b) fixed TR-ALL CLI run exit 0; report run-20261203-192441-936ec3: 20/20 matched, externalRequests=0, tokenPlaintextPersisted=false
+verify:offline: [PASS] (d) CLI run log contains no public hostname/IP (only 127.0.0.1 loopback references)
+verify:offline: PASS (checks a, b, c, d all passed)
+
+===== 06-verify-privacy.log =====
+
+> tokenroute@0.1.0 verify:privacy
+> tsx scripts/verify-privacy.ts
+
+verify:privacy: recomputed 20 fake-token values in memory (scenarios TR-01..TR-20); values are never printed or written to disk
+verify:privacy: (c) template string "tr_fake_<scenarioId>_<digest>" is format documentation only (no digest value; does not match any generated value)
+verify:privacy: scanning 179 text files under evidence, handoffs, docs, src, tests, scripts, .tokenroute/runs (+ top-level docs); excluded: scripts/verify-privacy.ts, scripts/verify-offline.ts (pattern table lives there by design)
+verify:privacy: (c) template-format occurrences found: 7 (format documentation only — not leaks, not counted as hits)
+verify:privacy: [PASS] (a/b) 0 hits: no fake-token plaintext and no generic-secret pattern in 179 files (15522 lines)
+verify:privacy: [PASS] (d) latest report run-20261203-192441-936ec3: tokenPlaintextPersisted=false, 20 scenario fingerprint(s) well-formed, no other token-bearing keys, no token value in serialized report
+verify:privacy: pattern table (b):
+verify:privacy:   - bearer-token: Authorization: Bearer <non-placeholder value>
+verify:privacy:   - openai-key: sk-<20+ alphanumerics> (OpenAI-style key)
+verify:privacy:   - github-token: ghp_/gho_/… or github_pat_ token
+verify:privacy:   - aws-access-key: AKIA + 16 uppercase alphanumerics
+verify:privacy:   - private-key: PEM private-key block header
+verify:privacy:   - slack-token: xox[baprs]- token
+verify:privacy: PASS (checks a, b, c, d all passed; 0 hits in 179 files)
+
+===== 07-build.log =====
+
+> tokenroute@0.1.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.40 kB │ gzip:  0.27 kB
+dist/assets/index-LVuR6xpy.css    4.17 kB │ gzip:  1.35 kB
+dist/assets/index-CmB3nS8n.js   250.03 kB │ gzip: 76.43 kB
+✓ built in 1.58s
+
+===== 08-run-tr-all-json.log =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-ALL --format json
+
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-08  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-09  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-10  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-11  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-12  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-13  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-14  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-15  dest=A  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-17  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-18  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+Report: /home/hatch/workspace/projects/P038-tokenroute-t008/.tokenroute/runs/run-20261203-192457-7b687a/report.json
+
+===== 09-run-defective-tr20.log =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-20 --format json
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-20 (1 scenario(s))
+
+TR-20  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak; exit 1 reports the detected leak(s), not a failure of the detection.
+Report: /home/hatch/workspace/projects/P038-tokenroute-t008/.tokenroute/runs/run-20261203-192457-bd392f/report.json
+
+===== 10-npm-audit.log =====
+npm warn audit 403 Forbidden - POST https://registry.npmjs.org/-/npm/v1/security/audits/quick - policy_denied
+{
+  detail: 'POST /-/npm/v1/security/audits/quick not permitted by policy',
+  error: 'policy_denied',
+  policy: 'zz_managed_internal_spaces_package_registries',
+  rule: 'POST /-/npm/v1/security/audits/quick'
+}
+npm error audit endpoint returned an error
+npm error A complete log of this run can be found in: /home/hatch/.npm/_logs/2026-12-03T19_24_58_135Z-debug-0.log
+
+===== 10-license-review.log =====
+=== T008 license review (license-checker --summary) ===
+├─ MIT: 167
+├─ ISC: 13
+├─ Apache-2.0: 6
+├─ BSD-3-Clause: 3
+├─ CC-BY-4.0: 1
+├─ BSD-2-Clause: 1
+└─ UNLICENSED: 1
+
+
+=== non-permissive detail ===
+tokenroute@0.1.0 => "UNLICENSED"
+total packages: 192
+
+=== T001 baseline ===
+T001 lockfile scan: 0 unknown / 0 copyleft (PROGRESS.md); package.json / package-lock.json unchanged in this task (git diff empty — see handoff)
+
+===== 11-cleanup.log =====
+=== T008 cleanup test ===
+worktree: /home/hatch/workspace/projects/P038-tokenroute-t008
+started: 2026-12-03T19:25:27Z
+
+--- Path B: failure end (defective TR-20, exit 1) ---
+latest run before clean: run-20261203-192457-bd392f
+tmp dir: .tokenroute/tmp entries=0
+run dir exists before clean: yes
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts clean --run latest
+
+Cleaned run run-20261203-192457-bd392f.
+Temp profiles removed: 0 (skipped unmarked: 0).
+clean exit: 0
+run dir exists after clean: no
+tmp dir: .tokenroute/tmp entries=0
+latest.txt after clean: (absent)
+
+--- Path A: normal end (fixed TR-ALL, exit 0) ---
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-ALL --format json
+
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-08  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-09  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-10  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-11  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-12  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-13  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-14  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-15  dest=A  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-17  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-18  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+Report: /home/hatch/workspace/projects/P038-tokenroute-t008/.tokenroute/runs/run-20261203-192528-bc3a6b/report.json
+TR-ALL run exit: 0
+latest run before clean: run-20261203-192528-bc3a6b
+tmp dir: .tokenroute/tmp entries=0
+run dir exists before clean: yes
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts clean --run latest
+
+Cleaned run run-20261203-192528-bc3a6b.
+Temp profiles removed: 0 (skipped unmarked: 0).
+clean exit: 0
+run dir exists after clean: no
+tmp dir: .tokenroute/tmp entries=0
+latest.txt after clean: (absent)
+
+--- Re-run TR-ALL after both cleans ---
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-ALL --format json
+
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-08  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-09  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-10  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-11  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-12  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-13  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-14  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-15  dest=A  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-17  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-18  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+Report: /home/hatch/workspace/projects/P038-tokenroute-t008/.tokenroute/runs/run-20261203-192529-796a1c/report.json
+re-run TR-ALL exit: 0
+latest run after re-run: run-20261203-192529-796a1c
+tmp dir: .tokenroute/tmp entries=0
+finished: 2026-12-03T19:25:29Z
+
+===== 12-final-verify-offline.log =====
+
+> tokenroute@0.1.0 verify:offline
+> tsx scripts/verify-offline.ts
+
+verify:offline: server A listening on 127.0.0.1:43227
+verify:offline: server B listening on 127.0.0.1:37495
+verify:offline: [PASS] (a) A/B loopback servers listening on 127.0.0.1:43227 and 127.0.0.1:37495 (distinct ports)
+verify:offline: [PASS] (c) loopback round-trip A/B through NetworkGuard: HTTP 200
+verify:offline: non-loopback attempt blocked: 192.168.1.1
+verify:offline: non-loopback attempt blocked: example.com
+verify:offline: [PASS] (c) non-loopback attempts blocked (2/2); externalRequests=0 blockedRequests=2 totalChecked=4
+verify:offline: servers stopped, no residual listener
+verify:offline: [PASS] (b) fixed TR-ALL CLI run exit 0; report run-20261203-192612-5f6dad: 20/20 matched, externalRequests=0, tokenPlaintextPersisted=false
+verify:offline: [PASS] (d) CLI run log contains no public hostname/IP (only 127.0.0.1 loopback references)
+verify:offline: PASS (checks a, b, c, d all passed)
+
+===== 13-final-verify-privacy.log =====
+
+> tokenroute@0.1.0 verify:privacy
+> tsx scripts/verify-privacy.ts
+
+verify:privacy: recomputed 20 fake-token values in memory (scenarios TR-01..TR-20); values are never printed or written to disk
+verify:privacy: (c) template string "tr_fake_<scenarioId>_<digest>" is format documentation only (no digest value; does not match any generated value)
+verify:privacy: scanning 192 text files under evidence, handoffs, docs, src, tests, scripts, .tokenroute/runs (+ top-level docs); excluded: scripts/verify-privacy.ts, scripts/verify-offline.ts (pattern table lives there by design)
+verify:privacy: (c) template-format occurrences found: 10 (format documentation only — not leaks, not counted as hits)
+verify:privacy: [PASS] (a/b) 0 hits: no fake-token plaintext and no generic-secret pattern in 192 files (17396 lines)
+verify:privacy: [PASS] (d) latest report run-20261203-192612-5f6dad: tokenPlaintextPersisted=false, 20 scenario fingerprint(s) well-formed, no other token-bearing keys, no token value in serialized report
+verify:privacy: pattern table (b):
+verify:privacy:   - bearer-token: Authorization: Bearer <non-placeholder value>
+verify:privacy:   - openai-key: sk-<20+ alphanumerics> (OpenAI-style key)
+verify:privacy:   - github-token: ghp_/gho_/… or github_pat_ token
+verify:privacy:   - aws-access-key: AKIA + 16 uppercase alphanumerics
+verify:privacy:   - private-key: PEM private-key block header
+verify:privacy:   - slack-token: xox[baprs]- token
+verify:privacy: PASS (checks a, b, c, d all passed; 0 hits in 192 files)
+

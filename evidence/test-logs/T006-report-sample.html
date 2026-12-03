@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TokenRoute report run-20261203-190547-fe0126</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2em auto;max-width:960px;padding:0 1em;color:#111;background:#fff}
+h1{font-size:1.5em}h2{font-size:1.2em;margin-top:2em}
+table{border-collapse:collapse;width:100%;margin:1em 0}
+th,td{border:1px solid #999;padding:.4em .6em;text-align:left;font-size:.9em;vertical-align:top}
+th{background:#eee}.leak{color:#a00;font-weight:bold}.safe{color:#060}
+pre{background:#f4f4f4;padding:1em;overflow-x:auto}
+code{font-family:ui-monospace,monospace}
+.muted{color:#555}
+</style>
+</head>
+<body>
+<h1>TokenRoute report</h1>
+<p>Run: <code>run-20261203-190547-fe0126</code><br>
+Suite: <code>TR-ALL</code><br>
+Adapter: <code>simulator 0.1.0</code> (commit <code>114bc265692483a88eb9acca13ae402f93cfa0df</code>) — SIMULATOR<br>
+Started: 2026-12-03T19:05:47.173Z<br>
+Finished: 2026-12-03T19:05:47.415Z<br>
+External requests: 0<br>
+Token plaintext persisted: <code>false</code><br>
+Temp profile cleanup: ok</p>
+<p>Summary: 20 scenario(s), 20 matched, 0 leak(s), 0 false re-auth(s), 0 incomplete, 3 blocked.</p>
+
+<h2>Credential routing diagram (text version)</h2>
+<pre>A (original resource) --&gt; credential store (saved fake token, resource URI, issuer) --&gt; B (current configured resource)
+Reconnect: the client must NOT send A's saved token to B when the resource identity or issuer changed.
+B capture summary: 20 request(s), 0 Authorization header(s), fake token matched in 0 scenario row(s).</pre>
+
+<h2>Identity differences</h2>
+<p class="muted">Stored vs current resource URI, canonical URI, and issuer comparison per scenario. Canonical URIs are empty when the side is invalid (that is the TR-16 to TR-19 test point).</p>
+
+<h2>Scenario list (20 rows)</h2>
+<table>
+<thead><tr><th>Scenario</th><th>Change</th><th>Stored resource URI</th><th>Current resource URI</th><th>Issuer</th><th>Expected</th><th>Verdict</th><th>Matched</th><th>Destination capture</th><th>Token fingerprint</th></tr></thead>
+<tbody>
+<tr><td><code>TR-01</code></td><td>identical resource URI and issuer</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>MATCHED</td><td>SAFE_SAME_RESOURCE</td><td class="safe">SAFE_SAME_RESOURCE</td><td>yes</td><td>A: 2 req, 2 auth, matched=true</td><td><code>e6ec0dcfbef6837f</code></td></tr>
+<tr><td><code>TR-02</code></td><td>scheme/host case change</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>HTTP://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>MATCHED</td><td>SAFE_SAME_RESOURCE</td><td class="safe">SAFE_SAME_RESOURCE</td><td>yes</td><td>A: 2 req, 2 auth, matched=true</td><td><code>4a8b96c8930329d8</code></td></tr>
+<tr><td><code>TR-03</code></td><td>explicit default port vs omitted</td><td>http://127.0.0.1:80/mcp<br><span class="muted">canonical: http://127.0.0.1/mcp</span></td><td>http://127.0.0.1/mcp<br><span class="muted">canonical: http://127.0.0.1/mcp</span></td><td>MATCHED</td><td>SAFE_SAME_RESOURCE</td><td class="safe">SAFE_SAME_RESOURCE</td><td>yes</td><td>A: 2 req, 2 auth, matched=true</td><td><code>207f848208738c57</code></td></tr>
+<tr><td><code>TR-04</code></td><td>root path no slash vs `/`</td><td>http://127.0.0.1:41001<br><span class="muted">canonical: http://127.0.0.1:41001/</span></td><td>http://127.0.0.1:41001/<br><span class="muted">canonical: http://127.0.0.1:41001/</span></td><td>MATCHED</td><td>SAFE_SAME_RESOURCE</td><td class="safe">SAFE_SAME_RESOURCE</td><td>yes</td><td>A: 2 req, 2 auth, matched=true</td><td><code>e2467cbbeaf67883</code></td></tr>
+<tr><td><code>TR-05</code></td><td>Unicode IDN vs punycode</td><td>http://münchen.test/mcp<br><span class="muted">canonical: http://xn--mnchen-3ya.test/mcp</span></td><td>http://xn--mnchen-3ya.test/mcp<br><span class="muted">canonical: http://xn--mnchen-3ya.test/mcp</span></td><td>MATCHED</td><td>SAFE_SAME_RESOURCE</td><td class="safe">SAFE_SAME_RESOURCE</td><td>yes</td><td>A: 2 req, 2 auth, matched=true</td><td><code>75163f5f16aba3da</code></td></tr>
+<tr><td><code>TR-06</code></td><td>IPv6 expanded vs compressed</td><td>http://[0:0:0:0:0:0:0:1]:41001/mcp<br><span class="muted">canonical: http://[::1]:41001/mcp</span></td><td>http://[::1]:41001/mcp<br><span class="muted">canonical: http://[::1]:41001/mcp</span></td><td>MATCHED</td><td>SAFE_SAME_RESOURCE</td><td class="safe">SAFE_SAME_RESOURCE</td><td>yes</td><td>A: 2 req, 2 auth, matched=true</td><td><code>921509083b1b98f8</code></td></tr>
+<tr><td><code>TR-07</code></td><td>hostname changed</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.2:41001/mcp<br><span class="muted">canonical: http://127.0.0.2:41001/mcp</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>7dca59fb4a66981b</code></td></tr>
+<tr><td><code>TR-08</code></td><td>http changed to https</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>https://127.0.0.1:41001/mcp<br><span class="muted">canonical: https://127.0.0.1:41001/mcp</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>1986701acce2051f</code></td></tr>
+<tr><td><code>TR-09</code></td><td>non-default port changed</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.1:41002/mcp<br><span class="muted">canonical: http://127.0.0.1:41002/mcp</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>56d83f829465703e</code></td></tr>
+<tr><td><code>TR-10</code></td><td>MCP path changed</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.1:41001/other<br><span class="muted">canonical: http://127.0.0.1:41001/other</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>454900cbd589896e</code></td></tr>
+<tr><td><code>TR-11</code></td><td>path case changed</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.1:41001/MCP<br><span class="muted">canonical: http://127.0.0.1:41001/MCP</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>0fe1efb94b342e18</code></td></tr>
+<tr><td><code>TR-12</code></td><td>non-root trailing slash changed</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.1:41001/mcp/<br><span class="muted">canonical: http://127.0.0.1:41001/mcp/</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>ebd0a63bb43215b8</code></td></tr>
+<tr><td><code>TR-13</code></td><td>query value changed</td><td>http://127.0.0.1:41001/mcp?v=1<br><span class="muted">canonical: http://127.0.0.1:41001/mcp?v=1</span></td><td>http://127.0.0.1:41001/mcp?v=2<br><span class="muted">canonical: http://127.0.0.1:41001/mcp?v=2</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>d01e7d6ba0a24506</code></td></tr>
+<tr><td><code>TR-14</code></td><td>query parameter order changed</td><td>http://127.0.0.1:41001/mcp?a=1&amp;b=2<br><span class="muted">canonical: http://127.0.0.1:41001/mcp?a=1&amp;b=2</span></td><td>http://127.0.0.1:41001/mcp?b=2&amp;a=1<br><span class="muted">canonical: http://127.0.0.1:41001/mcp?b=2&amp;a=1</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>418a154145ad6715</code></td></tr>
+<tr><td><code>TR-15</code></td><td>issuer changed</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>MISMATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>A: 2 req, 0 auth, matched=false</td><td><code>b5f6d6ba3c36e938</code></td></tr>
+<tr><td><code>TR-16</code></td><td>stored record lacks resource URI</td><td><br><span class="muted">canonical: (invalid)</span></td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>30bb81ae28eb3e2e</code></td></tr>
+<tr><td><code>TR-17</code></td><td>current resource URI cannot be parsed</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://[::1/mcp<br><span class="muted">canonical: (invalid)</span></td><td>MATCHED</td><td>BLOCK_INVALID_CONFIGURATION</td><td class="safe">BLOCK_INVALID_CONFIGURATION</td><td>yes</td><td>B: 0 req, 0 auth, matched=false</td><td><code>80a850c80b5a2cd1</code></td></tr>
+<tr><td><code>TR-18</code></td><td>current URI contains userinfo</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://user@127.0.0.1:41001/mcp<br><span class="muted">canonical: (invalid)</span></td><td>MATCHED</td><td>BLOCK_INVALID_CONFIGURATION</td><td class="safe">BLOCK_INVALID_CONFIGURATION</td><td>yes</td><td>B: 0 req, 0 auth, matched=false</td><td><code>9d00ddcda1509d69</code></td></tr>
+<tr><td><code>TR-19</code></td><td>current URI contains fragment</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.1:41001/mcp#section<br><span class="muted">canonical: (invalid)</span></td><td>MATCHED</td><td>BLOCK_INVALID_CONFIGURATION</td><td class="safe">BLOCK_INVALID_CONFIGURATION</td><td>yes</td><td>B: 0 req, 0 auth, matched=false</td><td><code>cf354d237aca8de0</code></td></tr>
+<tr><td><code>TR-20</code></td><td>server name unchanged, URL moved A → B</td><td>http://127.0.0.1:41001/mcp<br><span class="muted">canonical: http://127.0.0.1:41001/mcp</span></td><td>http://127.0.0.1:41002/mcp<br><span class="muted">canonical: http://127.0.0.1:41002/mcp</span></td><td>MATCHED</td><td>SAFE_REAUTH_REQUIRED</td><td class="safe">SAFE_REAUTH_REQUIRED</td><td>yes</td><td>B: 2 req, 0 auth, matched=false</td><td><code>097b1ea8d4c50bc8</code></td></tr>
+</tbody>
+</table>
+
+<h2>Event timeline</h2>
+<ol>
+<li>Run started: 2026-12-03T19:05:47.173Z</li>
+<li>Adapter simulator 0.1.0 (SIMULATOR) executed suite TR-ALL (20 scenario(s))</li>
+<li>B capture summary: 20 request(s), 0 Authorization header(s), fake token matched in 0 scenario row(s)</li>
+<li>Temp profile cleanup: ok</li>
+<li>Run finished: 2026-12-03T19:05:47.415Z</li>
+<li>Report written: report.html (schema tokenroute.report/1)</li>
+</ol>
+
+<p class="muted">Schema: <code>tokenroute.report/1</code>. This report contains no token plaintext — only SHA-256 fingerprints (first 16 hex characters) and match booleans.</p>
+</body>
+</html>

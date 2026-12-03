@@ -1,0 +1,11 @@
+typecheck=0
+test=0
+test:integration=0
+test:e2e=0
+verify:offline=0
+verify:privacy=0
+build=0
+cli-fixed-TR-ALL=0
+cli-defective-TR-20=1
+cli-gemini-TR-20=3
+cli-bogus=2

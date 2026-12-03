@@ -1,0 +1,4 @@
+npm run test:e2e -- ui :: exit=0
+npm run build :: exit=0
+npm run typecheck :: exit=0
+npm test :: exit=0

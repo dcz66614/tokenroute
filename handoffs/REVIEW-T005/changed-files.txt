@@ -1,0 +1,24 @@
+# REVIEW-T005 — changed files (review branch only)
+
+review/REVIEW-T005.md
+handoffs/REVIEW-T005/task-card.md
+handoffs/REVIEW-T005/input-commit.txt
+handoffs/REVIEW-T005/output-commit.txt
+handoffs/REVIEW-T005/changed-files.txt
+handoffs/REVIEW-T005/commands.txt
+handoffs/REVIEW-T005/exit-codes.txt
+handoffs/REVIEW-T005/test-summary.md
+handoffs/REVIEW-T005/handoff.md
+handoffs/REVIEW-T005/logs/01-typecheck.log
+handoffs/REVIEW-T005/logs/02-vitest-full-with-src.log
+handoffs/REVIEW-T005/logs/03-vitest-full-no-src.log
+handoffs/REVIEW-T005/logs/04-integration.log
+handoffs/REVIEW-T005/logs/05-e2e.log
+handoffs/REVIEW-T005/logs/06-build.log
+handoffs/REVIEW-T005/logs/07-verify-offline.log
+handoffs/REVIEW-T005/logs/08-verify-privacy.log
+handoffs/REVIEW-T005/logs/09-cli-gemini-trall.log
+handoffs/REVIEW-T005/logs/10-cli-gemini-tr20.log
+handoffs/REVIEW-T005/logs/11-cli-gemini-no-src.log
+
+No src/, tests/, or builder files touched.

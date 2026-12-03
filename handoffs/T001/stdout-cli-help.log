@@ -1,0 +1,20 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts --help
+
+TokenRoute 0.1.0
+Credential-destination regression test for MCP clients.
+
+USAGE
+  tokenroute --help
+  tokenroute run --adapter <simulator|gemini-cli> --suite <TR-ALL|TR-NN>
+  tokenroute report --latest --format <json|html>
+  tokenroute clean --run <latest|RUN_ID>
+  tokenroute ui
+
+NOTES
+  T001 placeholder: only --help is implemented. The run/report/clean/ui
+  subcommands are wired in T006. This tool only ever uses synthetic fake
+  tokens, loopback MCP servers (127.0.0.1/::1) and temporary profiles.
+  It never reads a real user HOME, a real Gemini profile, a Keychain,
+  or a real token. See SECURITY.md.

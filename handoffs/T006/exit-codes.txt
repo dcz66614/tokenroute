@@ -1,0 +1,9 @@
+npm ci: 0
+npm test (baseline, before changes): 0 (244/244)
+npm run test:unit -- report: 0 (153 passed across 4 unit files; report.test.ts 20/20)
+npm run tokenroute -- run --adapter simulator --suite TR-ALL --format json: 0 (20/20 matched)
+npm run tokenroute -- report --latest --format html: 0
+npm run typecheck: 0
+npm test (full regression, after changes): 0 (264/264)
+token-plaintext scan of evidence samples: 0 (TOTAL_HITS=0)
+UI server smoke (startLocalServer, ephemeral port): 0 (bound 127.0.0.1, GET / 200, report.json 200, traversal 404)

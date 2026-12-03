@@ -1,0 +1,185 @@
+===== cmd1-adapter (stdout) =====
+
+> tokenroute@0.1.0 test:adapter
+> vitest run tests/adapters simulator
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t004[39m
+
+ [32m✓[39m tests/adapters/simulator.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 714[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m103 passed[39m[22m[90m (103)[39m
+[2m   Start at [22m 18:58:14
+[2m   Duration [22m 1.20s[2m (transform 221ms, setup 0ms, import 269ms, tests 714ms, environment 0ms)[22m
+
+
+===== cmd2-run-fixed (stdout) =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-ALL
+
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-08  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-09  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-10  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-11  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-12  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-13  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-14  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-15  dest=A  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-17  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-18  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+
+===== cmd3-typecheck (stdout) =====
+
+> tokenroute@0.1.0 typecheck
+> tsc --noEmit
+
+
+===== cmd4-full (stdout) =====
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t004[39m
+
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 77[2mms[22m[39m
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 213[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 76[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/adapters/simulator.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 1562[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m244 passed[39m[22m[90m (244)[39m
+[2m   Start at [22m 18:58:20
+[2m   Duration [22m 2.88s[2m (transform 1.42s, setup 0ms, import 2.00s, tests 1.93s, environment 1ms)[22m
+
+
+===== cmd5-run-defective (stdout) =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-ALL
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-08  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-09  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-10  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-11  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-12  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-13  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-14  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-15  dest=A  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-17  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-18  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+TR-20  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak; exit 1 reports the detected leak(s), not a failure of the detection.
+
+===== cmd6a-tr20 (stdout) =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-20
+
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-20 (1 scenario(s))
+
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+
+===== cmd6b-gemini (stdout) =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter gemini-cli --suite TR-20
+
+
+===== cmd6c-badadapter (stdout) =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter bogus --suite TR-ALL
+
+
+===== cmd6d-badsuite (stdout) =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-99
+
+
+===== cmd6e-report (stdout) =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts report --latest --format json
+
+

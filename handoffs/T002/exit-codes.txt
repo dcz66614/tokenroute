@@ -1,0 +1,4 @@
+npm run test:unit -- resource-uri: 0
+npm run test:unit -- binding: 0
+npm run typecheck: 0
+npx vitest run tests/unit --reporter=json (test-summary.json source): 0

@@ -1,0 +1,6 @@
+{
+  detail: 'POST /-/npm/v1/security/audits/quick not permitted by policy',
+  error: 'policy_denied',
+  policy: 'zz_managed_internal_spaces_package_registries',
+  rule: 'POST /-/npm/v1/security/audits/quick'
+}

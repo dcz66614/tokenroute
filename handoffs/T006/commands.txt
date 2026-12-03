@@ -1,0 +1,9 @@
+npm ci
+npm test
+npm run test:unit -- report
+npm run tokenroute -- run --adapter simulator --suite TR-ALL --format json
+npm run tokenroute -- report --latest --format html
+npm run typecheck
+npm test
+tsx /tmp/t006-scan-tokens.mts evidence/test-logs/T006-report-sample.json evidence/test-logs/T006-report-sample.html
+tsx /tmp/t006-ui-smoke.mts

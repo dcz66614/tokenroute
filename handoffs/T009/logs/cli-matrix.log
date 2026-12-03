@@ -1,0 +1,8 @@
+fixed TR-ALL exit=0
+defective TR-20 exit=1
+gemini-cli exit=3
+bad adapter exit=2
+bad suite exit=2
+defective TR-15 exit=1
+defective TR-17 exit=0
+defective TR-ALL exit=1

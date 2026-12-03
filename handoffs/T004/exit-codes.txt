@@ -1,0 +1,13 @@
+npm ci: 0
+npm test (baseline, before T004 code): 0 (141/141)
+npm run test:adapter -- simulator: 0 (103/103)
+npm run tokenroute -- run --adapter simulator --suite TR-ALL: 0 (20/20 matched)
+npm run typecheck: 0
+npm test (full regression): 0 (244/244)
+npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL: 1 (expected: leaks detected, 20/20 matched)
+npm run tokenroute -- run --adapter simulator --suite TR-20: 0 (1/1 matched)
+npm run tokenroute -- run --adapter gemini-cli --suite TR-20: 3 (adapter not wired yet, T005)
+npm run tokenroute -- run --adapter bogus --suite TR-ALL: 2 (unknown adapter)
+npm run tokenroute -- run --adapter simulator --suite TR-99: 2 (unknown suite)
+npm run tokenroute -- report --latest --format json: 2 (placeholder, T006)
+npm run tokenroute -- run --adapter simulator: 2 (missing --suite)

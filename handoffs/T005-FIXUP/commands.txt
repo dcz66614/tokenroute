@@ -1,0 +1,12 @@
+cd /home/hatch/workspace/projects/P038-tokenroute-t005
+git status --short --branch
+npm run typecheck
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npx vitest run tests/adapters/gemini-cli.test.ts
+env -u TOKENROUTE_GEMINI_CLI_SRC npx vitest run tests/adapters/gemini-cli.test.ts
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm test
+grep -n "not safe for concurrent" src/adapters/gemini-cli/index.ts README.md
+grep -rn "P038-tokenroute-t005" tests/ ; echo "grep-exit=$? (1 = zero occurrences)"
+git add src/adapters/gemini-cli/index.ts README.md tests/adapters/gemini-cli.test.ts handoffs/T005-FIXUP/
+git commit -m "P038-T005 FIX-UP: document GEMINI_CLI_HOME concurrency limit; de-hardcode test checkout path"
+git add handoffs/T005-FIXUP/changed-files.txt handoffs/T005-FIXUP/output-commit.txt
+git commit -m "P038-T005 FIX-UP: handoff metadata (output commit + changed files)"

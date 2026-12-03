@@ -1,0 +1,4 @@
+F-07 presentIssuer(' '): undefined
+F-07 one-sided whitespace issuerCheck: NOT_AVAILABLE action: SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED
+F-07 both-sided whitespace issuerCheck: NOT_AVAILABLE action: SAME_RESOURCE_CREDENTIAL_REUSE_ALLOWED
+F-08 record ok: {"method":"POST","path":"/mcp","hasAuthorizationHeader":true} requestCount: 1

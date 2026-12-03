@@ -1,0 +1,3 @@
+docs/SECURITY_BOUNDARY.md
+scripts/verify-privacy.ts
+handoffs/FIX-P2-PRIVACY/

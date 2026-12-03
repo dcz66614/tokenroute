@@ -1,0 +1,17 @@
+
+> tokenroute@0.1.0 test:e2e
+> playwright test
+
+
+Running 8 tests using 1 worker
+
+  ✓  1 tests/e2e/ui.spec.ts:83:1 › page loads: title, status bar, and all panels present (403ms)
+  ✓  2 tests/e2e/ui.spec.ts:104:1 › fixed TR-ALL report shows SAFE, 20 rows, filters work (567ms)
+  ✓  3 tests/e2e/ui.spec.ts:127:1 › defective TR-ALL report shows LEAK_DETECTED red alert (469ms)
+  ✓  4 tests/e2e/ui.spec.ts:160:1 › INCOMPLETE report shows INCOMPLETE status (272ms)
+  ✓  5 tests/e2e/ui.spec.ts:173:1 › keyboard: Tab to Run suite and Enter triggers a real run (1.8s)
+  ✓  6 tests/e2e/ui.spec.ts:236:1 › no token plaintext anywhere on the page (688ms)
+  ✓  7 tests/e2e/ui.spec.ts:253:1 › API rejects non-whitelisted adapter and suite values (110ms)
+  ✓  8 tests/e2e/ui.spec.ts:270:1 › Clear temp profile reports the cleanup result (785ms)
+
+  8 passed (24.7s)

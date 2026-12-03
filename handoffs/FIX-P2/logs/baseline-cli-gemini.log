@@ -1,0 +1,5 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter gemini-cli --suite TR-20
+
+tokenroute: adapter gemini-cli is unsupported in this build (T005 held): UNSUPPORTED_VERSION — no gemini-cli adapter is wired yet, and the run was not attempted.

@@ -1,0 +1,23 @@
+npm ci 0
+verify:offline 0
+verify:privacy 0
+npm test 0 (264/264)
+npm run build 0
+test:integration 0 (8/8)
+test:e2e 0 (8/8)
+verify:network-guard 0
+run simulator TR-ALL 0 (20/20)
+run simulator-defective TR-20 1 (LEAK_DETECTED, expected)
+run gemini-cli TR-20 3 (UNSUPPORTED_VERSION)
+run bogus adapter 2
+run simulator TR-99 2
+run simulator-defective TR-15 1 (LEAK_DETECTED — F-01 false positive, B 0/false)
+run simulator-defective TR-17 0 (BLOCK, B 2/2/true — F-01 exit-0 leak)
+run simulator-defective TR-18 0 (BLOCK, B 2/2/true — F-01 exit-0 leak)
+run simulator-defective TR-19 0 (BLOCK, B 2/2/true — F-01 exit-0 leak)
+run simulator-defective TR-ALL 1 (expected)
+run simulator TR-15 0 (SAFE_REAUTH_REQUIRED)
+oracle-crosscheck 0 (20/20)
+npm audit 1 (403 policy_denied — endpoint blocked, NOT a vulnerability verdict)
+verify:privacy negative test 1 (planted value detected, file:line:pattern, value not printed)
+verify:privacy after cleanup 0

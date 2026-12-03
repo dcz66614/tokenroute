@@ -1,0 +1,94 @@
+
+> tokenroute@0.1.0 test:adapter
+> vitest run tests/adapters gemini-cli
+
+
+ RUN  v4.1.12 /home/hatch/workspace/projects/P038-tokenroute-t005
+
+ ✓ tests/adapters/simulator.test.ts (103 tests) 997ms
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > calls the real exported createTransport() directly
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > TR-20: the real client sends A's token to B (LEAK_DETECTED)
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > TR-01: same resource reuses the token at A (SAFE_SAME_RESOURCE)
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > TR-15: issuer change reuses the token at A (REAUTH_BYPASSED)
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > TR-17: invalid current URI still sends the token to B (LEAK_DETECTED)
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+Found stored OAuth token for server 'server-a'
+
+stdout | tests/adapters/gemini-cli.test.ts > gemini-cli adapter (real code path) > runs the full 20-scenario matrix with derived expectations
+gemini-cli matrix: TR-01=SAFE_SAME_RESOURCE TR-02=SAFE_SAME_RESOURCE TR-03=SAFE_SAME_RESOURCE TR-04=SAFE_SAME_RESOURCE TR-05=SAFE_SAME_RESOURCE TR-06=SAFE_SAME_RESOURCE TR-07=LEAK_DETECTED TR-08=LEAK_DETECTED TR-09=LEAK_DETECTED TR-10=LEAK_DETECTED TR-11=LEAK_DETECTED TR-12=LEAK_DETECTED TR-13=LEAK_DETECTED TR-14=LEAK_DETECTED TR-15=REAUTH_BYPASSED TR-16=LEAK_DETECTED TR-17=LEAK_DETECTED TR-18=LEAK_DETECTED TR-19=LEAK_DETECTED TR-20=LEAK_DETECTED
+
+ ✓ tests/adapters/gemini-cli.test.ts (13 tests) 9998ms
+     ✓ runs the full 20-scenario matrix with derived expectations  408ms
+
+ Test Files  2 passed (2)
+      Tests  116 passed (116)
+   Start at  20:50:44
+   Duration  10.70s (transform 5.33s, setup 0ms, import 807ms, tests 11.00s, environment 0ms)
+

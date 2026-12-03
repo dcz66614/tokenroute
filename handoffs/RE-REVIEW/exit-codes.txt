@@ -1,0 +1,19 @@
+npm ci: 0 (added 194 packages)
+run --adapter simulator-defective --suite TR-15: 1 (REAUTH_BYPASSED, B 0/0/false)
+run --adapter simulator-defective --suite TR-17: 1 (LEAK_DETECTED, B 2/2/true)
+run --adapter simulator-defective --suite TR-18: 1 (LEAK_DETECTED, B 2/2/true)
+run --adapter simulator-defective --suite TR-19: 1 (LEAK_DETECTED, B 2/2/true)
+run --adapter simulator-defective --suite TR-20: 1 (LEAK_DETECTED, B 2/2/true)
+run --adapter simulator-defective --suite TR-01: 0 (SAFE_SAME_RESOURCE, no exit-1 note)
+run --adapter simulator --suite TR-ALL: 0 (20/20)
+run --adapter simulator-defective --suite TR-ALL: 1 (20/20; LEAK 13, REAUTH_BYPASSED 1, SAFE 6)
+oracle cross-check (re-pointed at rereview worktree): 0 (20/20)
+tamper F-05 (validateReport on in-memory tampered report): 0 (script exit; validation ok=false as expected)
+issuer F-07: 0
+npm run typecheck: 0
+npm test: 0 (276/276)
+npm run test:integration: 0 (10/10)
+npm run test:e2e: 0 (9/9)
+npm run verify:offline: 0
+npm run verify:privacy: 0 (0 hits, 401 files)
+npm run build: 0

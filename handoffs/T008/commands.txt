@@ -1,0 +1,17 @@
+# P038-T008 commands run (in order), worktree ~/workspace/projects/P038-tokenroute-t008/
+npm ci
+npm run typecheck
+npm run verify:privacy        # negative test 1: no run report yet -> exit 1 (fail-closed, check d)
+npx tsx -e "<generate TR-07 token to /tmp, copy to evidence/test-logs/planted-negative-test.txt>" && npm run verify:privacy   # negative test 2: planted token -> exit 1, HIT file:line:pattern, value not printed; planted file removed after
+npm run verify:offline        # first real run -> exit 0
+npm run verify:privacy        # after offline run -> exit 0 (after fakeTokenMatched allowlist fix)
+npm run typecheck
+bash evidence/test-logs/T008/run-acceptance.sh   # 7 acceptance commands in plan order, logs 01-07
+npm run tokenroute -- run --adapter simulator --suite TR-ALL --format json
+npm run tokenroute -- run --adapter simulator-defective --suite TR-20 --format json   # expected exit 1
+npm audit   # exit 1: registry audit endpoint policy-blocked (403 policy_denied), no verdict claimed
+npx license-checker --summary
+npx license-checker --json
+bash evidence/test-logs/T008/run-cleanup.sh   # cleanup paths B (defective TR-20) + A (fixed TR-ALL) + re-run
+npm run verify:offline        # final re-run -> exit 0 (log 12)
+npm run verify:privacy        # final re-run -> exit 0 (log 13)

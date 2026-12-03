@@ -1,0 +1,15 @@
+review/REVIEW-P2-CLEANUP.md
+handoffs/REVIEW-P2-CLEANUP/task-card.md
+handoffs/REVIEW-P2-CLEANUP/input-commit.txt
+handoffs/REVIEW-P2-CLEANUP/output-commit.txt
+handoffs/REVIEW-P2-CLEANUP/commands.txt
+handoffs/REVIEW-P2-CLEANUP/exit-codes.txt
+handoffs/REVIEW-P2-CLEANUP/test-summary.md
+handoffs/REVIEW-P2-CLEANUP/handoff.md
+handoffs/REVIEW-P2-CLEANUP/changed-files.txt
+handoffs/REVIEW-P2-CLEANUP/logs/01-typecheck.log
+handoffs/REVIEW-P2-CLEANUP/logs/02-cleanup-failure-isolated.log
+handoffs/REVIEW-P2-CLEANUP/logs/03-fail-first-mutation.log
+handoffs/REVIEW-P2-CLEANUP/logs/04-vitest-full.log
+handoffs/REVIEW-P2-CLEANUP/logs/05-clean-exit2-repro.log
+handoffs/REVIEW-P2-CLEANUP/logs/06-final-state.log

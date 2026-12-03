@@ -1,0 +1,19 @@
+# P038 FIX-P2-DOCS — Commands (all run in /home/hatch/workspace/projects/P038-tokenroute-fix-p2-docs unless noted)
+
+1. `git -C ~/workspace/projects/P038-tokenroute worktree add -b fix-p2-docs /home/hatch/workspace/projects/P038-tokenroute-fix-p2-docs c85bcd2538afa52eb8857e02a8398cb2f6efeed7`
+2. `git log --oneline -3` (base check) + `git rev-parse c85bcd2` / `git merge-base --is-ancestor` checks (see exit-codes.txt)
+3. Read `README.md` (lines 1–110), `PROGRESS.md` (full), `src/cli/run-exit-code.ts` (full)
+4. Read `review/REVIEW-FIX-R1-03.md` (head + §5 findings), `review/RE-REVIEW.md` (§1 verdict table, §3 counts, §4 N-01–N-04), `review/REVIEW-T005.md` (verdict + §1–§2), `handoffs/REVIEW-T005-FIXUP/re-review.md` (full)
+5. Read `handoffs/T005-REBASE/test-summary.md` (acceptance table + 312-count reconciliation + matrices)
+6. `grep -n "sawAdverseVerdict|REAUTH_BYPASSED|FALSE_REAUTH" src/cli/index.ts`; `grep -rn "FALSE_REAUTH" src/core/types.ts src/reports/report-schema.ts`
+7. `grep -n "270|276|289|299|298|280|116|103|8 verdicts|7 verdicts" README.md docs/SECURITY_BOUNDARY.md evidence/screenshots/README.md SECURITY.md THIRD_PARTY_NOTICES.md`
+8. `grep -rn "T005 暂缓|仍暂缓|not built|does not exist|no Gemini" docs/ evidence/ SECURITY.md README.md PROGRESS.md`
+9. `grep -n "暂缓|仍在跑|下一个任务|待主聊|未完成|in progress|T010" PROGRESS.md`
+10. `ls src/adapters/`; `git log --oneline --all --grep="T005"`; `git branch -a --contains c85bcd2`
+11. `git diff --stat 6f1e64f..c85bcd2` + `git diff --name-only 6f1e64f..c85bcd2 | grep -E "^(src|tests)/"` (confirms no src/tests change between the T005 rebase and this base, so the rebase 312 count stands)
+12. Frozen-package inspection (read-only, /tmp): `unzip -l release/source.zip`; `unzip -o -q release/source.zip -d /tmp/p038-frozen-check/zip-content 'tokenroute/PROGRESS.md' 'tokenroute/README.md' 'tokenroute/review/*' 'tokenroute/docs/*' 'tokenroute/SECURITY.md' 'tokenroute/THIRD_PARTY_NOTICES.md' 'tokenroute/evidence/*/README.md'`; `grep` stale lines in the frozen copies; `diff` frozen docs/SECURITY_BOUNDARY.md, ADR-001, SECURITY.md, THIRD_PARTY_NOTICES.md, evidence READMEs vs live (all SAME)
+13. `head -40 release/RELEASE_NOTES.md`; `grep` manifest.json fields (gemini_adapter, known_limitations, test_counts)
+14. `head -20 review/REVIEW_INDEX.md`
+15. `git diff --stat`; `git status --short`; `git diff release/` (empty — frozen package untouched); `git diff --name-only` (README.md, PROGRESS.md only)
+16. `git add README.md PROGRESS.md && git commit -m "P038 FIX-P2-DOCS: ..."` → d1fbd4c
+17. Handoff package written to `handoffs/FIX-P2-DOCS/` (this commit)

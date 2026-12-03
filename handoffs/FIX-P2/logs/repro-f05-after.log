@@ -1,0 +1,1 @@
+F-05 tampered report (LEAK row, leaked=0): ok = false errors = ["summary.leaked: must equal the number of scenario rows with the corresponding value (expected 1, got 0)"]

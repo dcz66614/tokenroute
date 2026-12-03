@@ -1,0 +1,28 @@
+# Exit codes (measured directly, no piping — each command's own exit code)
+
+Baseline (input commit c85bcd2, throwaway worktree, log 00):
+- npm test (vitest full, TOKENROUTE_GEMINI_CLI_SRC=.../P038-tokenroute-t005-gemini-copy): 0 — 312/312, 9 files
+
+Post-change, code commit f4e0c3b (logs 01, 02, 04):
+- npm run typecheck: 0
+- npx vitest run tests/integration/cleanup-failure.test.ts: 0 — 3/3
+- npm test (vitest full, same Gemini env): 0 — 315/315, 10 files
+
+Fail-first mutation check (log 03; failure NOT simulated in the main test):
+- npx vitest run tests/integration/cleanup-failure.test.ts: 1 — 1 failed / 2 passed
+  (main test fails at `expect(adapter.mountApplied).toBe(true)`; file
+  restored byte-identical afterwards, diff-verified, re-run green 3/3)
+
+Adjacent-finding probe, manual script (log 05; NOT a repo test):
+- CLI run --adapter simulator --suite TR-20: 0
+- CLI clean --run latest with a bind-mounted leftover profile (genuine
+  deletion failure): 2 — stderr `tokenroute: clean failed: EBUSY:
+  resource busy or locked, rmdir '.../tr-profile-...'`
+  (see handoff.md §4 — out of scope for P2-R1-03, NOT fixed here)
+- CLI clean --run latest after unmount: 2 — `run-store: no TokenRoute
+  runs recorded yet` (expected: the first clean already deleted the
+  run dir before the sweep failed)
+
+No other command in this fix exited non-zero. No leftover profile
+directories (`.tokenroute/tmp/` empty after every run) and no leaked
+bind mounts (`mount | grep tokenroute` → 0) after the full suite.

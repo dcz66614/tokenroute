@@ -1,0 +1,54 @@
+=== npm run test:integration -- loopback (exit 0) ===
+
+> tokenroute@0.1.0 test:integration
+> vitest run tests/integration loopback
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t003[39m
+
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 18:50:19
+[2m   Duration [22m 836ms[2m (transform 235ms, setup 0ms, import 273ms, tests 146ms, environment 0ms)[22m
+
+
+=== npm run verify:network-guard (exit 0) ===
+
+> tokenroute@0.1.0 verify:network-guard
+> tsx scripts/verify-network-guard.ts
+
+verify:network-guard: server A listening on 127.0.0.1:35807
+verify:network-guard: server B listening on 127.0.0.1:44955
+verify:network-guard: loopback round-trip A/B: HTTP 200
+verify:network-guard: non-loopback attempt blocked: example.com
+verify:network-guard: non-loopback attempt blocked: 192.168.1.1
+verify:network-guard: externalRequests=0 blockedRequests=2 totalChecked=4
+verify:network-guard: servers stopped, no residual listener
+verify:network-guard: PASS
+
+=== npm run typecheck (exit 0) ===
+
+> tokenroute@0.1.0 typecheck
+> tsc --noEmit
+
+
+=== npm test — full suite, regression check (exit 0) ===
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t003[39m
+
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 200[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 273[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m141 passed[39m[22m[90m (141)[39m
+[2m   Start at [22m 18:50:33
+[2m   Duration [22m 1.94s[2m (transform 1.12s, setup 0ms, import 1.60s, tests 558ms, environment 1ms)[22m
+

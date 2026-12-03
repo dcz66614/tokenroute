@@ -1,0 +1,4 @@
+source run: run-20261203-195832-75868b | rows: 20 | summary.leaked: 13 | matched: 20
+untampered ok: true
+tampered leaked=0 ok: false
+tampered errors: ["summary.leaked: must equal the number of scenario rows with the corresponding value (expected 13, got 0)"]

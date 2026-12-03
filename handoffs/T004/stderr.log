@@ -1,0 +1,25 @@
+===== cmd1-adapter (stderr) =====
+
+===== cmd2-run-fixed (stderr) =====
+
+===== cmd3-typecheck (stderr) =====
+
+===== cmd4-full (stderr) =====
+
+===== cmd5-run-defective (stderr) =====
+
+===== cmd6a-tr20 (stderr) =====
+
+===== cmd6b-gemini (stderr) =====
+tokenroute: adapter gemini-cli is not wired yet (T005); only simulator and simulator-defective are available in T004.
+
+===== cmd6c-badadapter (stderr) =====
+tokenroute: unknown adapter "bogus" (expected simulator or simulator-defective).
+
+===== cmd6d-badsuite (stderr) =====
+tokenroute: unknown suite "TR-99" (expected TR-ALL or TR-NN).
+
+===== cmd6e-report (stderr) =====
+tokenroute: subcommand "report" is not implemented yet (T006).
+Run "tokenroute --help" for usage.
+

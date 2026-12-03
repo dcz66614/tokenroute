@@ -1,0 +1,20 @@
+run exit=0 (expect 0)
+mounted=true (expect true)
+POST /api/clean (mounted) status=500 (expect 500)
+body: {
+  "error": "run-store: temp profile cleanup failed, directory still exists: /tmp/tokenroute-review-apiclean-qH9rOL/.tokenroute/tmp/tr-profile-probe (rm failed: EBUSY: resource busy or locked, rmdir '/tmp/tokenroute-review-apiclean-qH9rOL/.tokenroute/tmp/tr-profile-probe')",
+  "stage": "report"
+}
+
+profile survives after unmount=true (expect true)
+run2 exit=0 (expect 0)
+POST /api/clean (control) status=200 (expect 200)
+body: {
+  "runId": "run-20261203-214623-f5030c",
+  "deleted": [
+    "/tmp/tokenroute-review-apiclean-qH9rOL/.tokenroute/tmp/tr-profile-probe"
+  ],
+  "skippedUnmarked": []
+}
+
+mounts left: 0

@@ -1,0 +1,11 @@
+== [before] cwd=/tmp/tokenroute-clean-probe-2VrjYy
+run exit=0 (expect 0)
+mount applied: 1 match(es)
+CLEAN_EXIT=2
+--- clean stdout:
+tokenroute: clean failed: EBUSY: resource busy or locked, rmdir '/tmp/tokenroute-clean-probe-2VrjYy/.tokenroute/tmp/tr-profile-probe'
+after unmount: profile dir exists: yes
+after unmount: credential.json exists: yes
+after unmount: marker exists: yes
+run dir gone: 0 remaining
+0

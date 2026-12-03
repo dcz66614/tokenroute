@@ -1,0 +1,415 @@
+/* P038 TokenRoute — local UI styles (T007).
+ *
+ * System font stack only; no remote fonts or scripts. Status is
+ * always text plus a marker (see StatusBar), never colour alone:
+ * the colour classes below are redundant emphasis only.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #1a1a1a;
+  background: #f6f6f2;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 16px 0 6px;
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  word-break: break-all;
+}
+
+button,
+select {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible,
+pre:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+
+a {
+  color: #005fcc;
+}
+
+/* --- status bar --- */
+
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 6px;
+}
+
+.status-bar-title p {
+  margin: 2px 0 0;
+}
+
+.run-status {
+  font-weight: 700;
+  margin: 0;
+  padding: 6px 10px;
+  border: 2px solid #555;
+  border-radius: 4px;
+  background: #eee;
+}
+
+.run-status-safe {
+  border-color: #1a7a1a;
+  background: #e4f3e4;
+}
+
+.run-status-leak_detected {
+  border-color: #b00000;
+  background: #fbe4e4;
+}
+
+.run-status-incomplete {
+  border-color: #8a6100;
+  background: #fdf3d7;
+}
+
+.run-status-running {
+  border-color: #005fcc;
+  background: #e2ecfb;
+}
+
+.status-bar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* --- banners --- */
+
+.alert {
+  padding: 10px 12px;
+  border: 2px solid #555;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.alert-leak,
+.alert-error {
+  border-color: #b00000;
+  background: #fbe4e4;
+  color: #5f0000;
+}
+
+.alert-safe {
+  border-color: #1a7a1a;
+  background: #e4f3e4;
+  color: #0c3d0c;
+}
+
+.notice {
+  padding: 10px 12px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #fff;
+}
+
+/* --- run controls --- */
+
+.run-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 6px;
+}
+
+.run-controls .field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.run-controls-note {
+  margin: 0;
+  flex-basis: 100%;
+  font-size: 13px;
+  color: #444;
+}
+
+/* --- panels --- */
+
+.panel {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #999;
+  border-radius: 6px;
+}
+
+.empty-note {
+  color: #444;
+  font-style: italic;
+}
+
+.label {
+  font-weight: 600;
+}
+
+/* --- route graph --- */
+
+.graph {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.node {
+  flex: 1 1 220px;
+  padding: 10px 12px;
+  border: 2px solid #555;
+  border-radius: 6px;
+  background: #f2f2f2;
+}
+
+.node-a {
+  border-color: #1a7a1a;
+  background: #eef6ee;
+}
+
+.node-store {
+  border-color: #555;
+  background: #f2f2f2;
+}
+
+.node-b-safe {
+  border-color: #1a7a1a;
+  background: #eef6ee;
+}
+
+.node-b-leak {
+  border-color: #b00000;
+  background: #fbe4e4;
+}
+
+.node-title {
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.node-sub {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #444;
+}
+
+.node p {
+  margin: 6px 0;
+}
+
+.node-note {
+  font-size: 13px;
+  color: #444;
+}
+
+.edge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 110px;
+  text-align: center;
+}
+
+.edge-arrow {
+  font-size: 20px;
+}
+
+.edge-label {
+  font-size: 12px;
+  color: #444;
+}
+
+.graph-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #444;
+}
+
+/* --- identity panel --- */
+
+.identity-uris {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.identity-uris > div {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 8px;
+}
+
+.identity-uris dt {
+  font-weight: 600;
+}
+
+.identity-uris dd {
+  margin: 0;
+}
+
+.segment-table,
+.scenario-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.segment-table th,
+.segment-table td,
+.scenario-table th,
+.scenario-table td {
+  padding: 6px 8px;
+  border: 1px solid #bbb;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* --- timeline --- */
+
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-step {
+  padding: 8px 0 8px 16px;
+  border-left: 3px solid #555;
+  margin-bottom: 8px;
+}
+
+.timeline-label {
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.timeline-time,
+.timeline-detail {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.timeline-note {
+  font-size: 13px;
+  color: #444;
+}
+
+/* --- scenario list --- */
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.filter-active {
+  background: #1a1a1a;
+  color: #fff;
+  border-color: #1a1a1a;
+}
+
+.row-selected {
+  background: #e2ecfb;
+}
+
+.row-select {
+  border: none;
+  background: none;
+  padding: 0;
+  text-decoration: underline;
+  color: #005fcc;
+  font-weight: 700;
+}
+
+.verdict-text {
+  font-size: 13px;
+  color: #444;
+}
+
+/* --- report panel --- */
+
+.report-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+
+.json-preview {
+  max-height: 480px;
+  overflow: auto;
+  padding: 12px;
+  background: #1a1a1a;
+  color: #f0f0f0;
+  border-radius: 4px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  white-space: pre;
+}
+
+.page-footer {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #444;
+}

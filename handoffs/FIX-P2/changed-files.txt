@@ -1,0 +1,11 @@
+README.md
+docs/SECURITY_BOUNDARY.md
+handoffs/FIX-P2/
+src/core/validate.ts
+src/lab/request-capture.ts
+src/reports/report-schema.ts
+src/ui/components/Timeline.tsx
+tests/e2e/ui.spec.ts
+tests/integration/loopback.test.ts
+tests/unit/binding.test.ts
+tests/unit/report.test.ts

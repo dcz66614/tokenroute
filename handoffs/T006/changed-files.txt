@@ -1,0 +1,9 @@
+evidence/test-logs/T006-report-sample.html
+evidence/test-logs/T006-report-sample.json
+src/cli/index.ts
+src/local-server/index.ts
+src/reports/html-report.ts
+src/reports/json-report.ts
+src/reports/report-schema.ts
+src/reports/run-store.ts
+tests/unit/report.test.ts

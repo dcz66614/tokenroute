@@ -1,0 +1,38 @@
+# Commands run (reviewer, all in the detached fix checkout unless noted)
+
+Checkout under review (read-only):
+- `git worktree add /home/hatch/workspace/projects/P038-tokenroute-review-fix-r1-03 -b review-fix-r1-03 ee647fd`
+- `git worktree add --detach /home/hatch/workspace/projects/P038-tokenroute-review-fix-r1-03-check fae46e2b6b9c230667d212c5a2a19d9412601abe`
+- `cp -al /home/hatch/workspace/projects/P038-tokenroute/node_modules ./node_modules`
+  (hardlinked copy of installed dependencies; no registry access; gitignored)
+
+Acceptance set (checkout `/home/hatch/workspace/projects/P038-tokenroute-review-fix-r1-03-check`,
+exit codes in `exit-codes.txt`, output in `logs/`):
+- `npm run typecheck` → `logs/01-typecheck.log`
+- `npm test` → `logs/02-vitest-full.log`
+- `npm run test:integration` → `logs/03-integration.log`
+- `npm run test:e2e` → `logs/04-e2e.log`
+- `npm run build` → `logs/05-build.log`
+- `npm run verify:offline` → `logs/06-verify-offline.log`
+- `npm run verify:privacy` → `logs/07-verify-privacy.log`
+
+CLI matrices (real subprocess, exit codes measured directly, output in `logs/`):
+- `npx tsx src/cli/index.ts run --adapter simulator --suite TR-17 --format json --output /tmp/review-r1-03/fixed-tr17` → `logs/10-fixed-tr17.log`
+- `npx tsx src/cli/index.ts run --adapter simulator --suite TR-18 --format json --output /tmp/review-r1-03/fixed-tr18` → `logs/11-fixed-tr18.log`
+- `npx tsx src/cli/index.ts run --adapter simulator --suite TR-19 --format json --output /tmp/review-r1-03/fixed-tr19` → `logs/12-fixed-tr19.log`
+- `npx tsx src/cli/index.ts run --adapter simulator-defective --suite TR-17 --format json --output /tmp/review-r1-03/def-tr17` → `logs/13-def-tr17.log`
+- `npx tsx src/cli/index.ts run --adapter simulator --suite TR-ALL --format json --output /tmp/review-r1-03/fixed-all` → `logs/14-matrix-fixed.log`
+- `npx tsx src/cli/index.ts run --adapter simulator-defective --suite TR-ALL --format json --output /tmp/review-r1-03/def-all` → `logs/15-matrix-defective.log`
+- `node -e ...` read-back of both `report.json` files for verdict distributions
+  and the TR-17 rows (fixed: evidenceComplete true, 0/0/false; defective: 2/2/true)
+
+Code reads (no commands other than `git diff ee647fd fae46e2` and `grep`):
+- `src/core/verdict.ts` in full; `src/cli/index.ts` (cmdRun + run-loop catch);
+  `src/cli/run-exit-code.ts`; `src/adapters/simulator/index.ts` (empty(), BLOCK gate,
+  executeScenario evidenceComplete); `scripts/derive-incomplete-report.ts`;
+  `tests/integration/verdict-fault.test.ts` and `tests/unit/cli-exit-code.test.ts` in full;
+  `tests/unit/binding.test.ts` and `tests/adapters/simulator.test.ts` diffs;
+  `docs/ADR-001-verdict-destination-identity.md` Decision 2 (lines 65–83);
+  `docs/SECURITY_BOUNDARY.md` and `README.md` (grep for stale precedence statements).
+
+No source or test code was edited by the reviewer. Node v24.22.1.

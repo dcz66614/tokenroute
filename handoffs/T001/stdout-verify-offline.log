@@ -1,0 +1,6 @@
+
+> tokenroute@0.1.0 verify:offline
+> tsx scripts/verify-offline.ts
+
+verify:offline: PLACEHOLDER — offline gate not yet implemented (T008).
+verify:offline: no runtime network activity performed by this check.

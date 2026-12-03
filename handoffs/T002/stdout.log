@@ -1,0 +1,36 @@
+
+> tokenroute@0.1.0 test:unit
+> vitest run tests/unit resource-uri
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute[39m
+
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m133 passed[39m[22m[90m (133)[39m
+[2m   Start at [22m 18:45:19
+[2m   Duration [22m 974ms[2m (transform 404ms, setup 0ms, import 587ms, tests 142ms, environment 0ms)[22m
+
+
+> tokenroute@0.1.0 test:unit
+> vitest run tests/unit binding
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute[39m
+
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m133 passed[39m[22m[90m (133)[39m
+[2m   Start at [22m 18:45:20
+[2m   Duration [22m 1.21s[2m (transform 737ms, setup 0ms, import 1.26s, tests 95ms, environment 0ms)[22m
+
+
+> tokenroute@0.1.0 typecheck
+> tsc --noEmit
+

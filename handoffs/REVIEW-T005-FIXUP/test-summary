@@ -1,0 +1,17 @@
+# P038-T005 FIX-UP — Re-review test summary
+
+All commands run in `/home/hatch/workspace/projects/P038-tokenroute-review-t005-fixup/`
+on branch `review-t005-fixup`, Node v24.22.1 / npm 10.9.4.
+Full logs in `handoffs/REVIEW-T005-FIXUP/logs/`.
+
+| Command | Result |
+|---|---|
+| `npm ci --legacy-peer-deps` | exit 0 |
+| `npm run typecheck` | exit 0 |
+| adapter tests, `TOKENROUTE_GEMINI_CLI_SRC=<gemini-copy>` | exit 0, **13/13 passed**; matrix 6 SAFE / 1 REAUTH_BYPASSED / 13 LEAK, unchanged |
+| adapter tests, env var unset | exit 0, **4 passed / 9 skipped** |
+| `npm test` (full vitest, env var set) | exit 0, **289/289 passed** (7 files) |
+
+All results match the fix-up handoff's test-summary exactly.
+After the runs: `GEMINI_CLI_HOME` unset; `~/.gemini/mcp-oauth-tokens.json`
+does not exist.

@@ -1,0 +1,41 @@
+# Exit codes (measured directly, no piping — each command's own exit code)
+
+Baseline (pre-fix, input commit ee647fd):
+- npm test (vitest full): 0 — 276/276
+
+Post-fix full acceptance set:
+- npm run typecheck: 0
+- npm test (vitest full): 0 — 298/298
+- npm run test:integration: 0 — 23/23
+- npm run test:e2e (Playwright): 0 — 9/9
+- npm run build: 0
+- npm run verify:offline: 0
+- npm run verify:privacy: 0
+
+Scenario-matrix CLI runs (post-fix):
+- CLI fixed TR-ALL: 0 — Matched 20/20, externalRequests=0
+- CLI defective TR-ALL: 1 — expected for the defective adapter
+  (leaks detected); Matched 20/20, externalRequests=0
+
+No command in this fix exited non-zero except the defective-adapter
+CLI run, whose exit 1 is the specified behaviour for a detected leak.
+
+Fix-up re-verification (code commit 30b0e2a, after review
+REVIEW-FIX-R1-03; logs 20-30):
+- npm run typecheck: 0
+- npm test (vitest full): 0 — 299/299 (+1 new P2-1 unit test)
+- npm run test:integration: 0 — 23/23
+- npm run test:e2e (Playwright): 0 — 9/9
+- npm run build: 0
+- npm run verify:offline: 0
+- npm run verify:privacy: 0 — 0 hits in 488 files
+
+Fix-up CLI matrix spot-check (real subprocess, logs 27-30):
+- CLI fixed TR-17 / TR-18 / TR-19: 0 — BLOCK_INVALID_CONFIGURATION
+- CLI defective TR-17: 1 — expected (leak detected); LEAK_DETECTED
+- CLI fixed TR-ALL: 0 — Matched 20/20, externalRequests=0
+  (6 SAFE_SAME_RESOURCE / 11 SAFE_REAUTH_REQUIRED /
+  3 BLOCK_INVALID_CONFIGURATION)
+- CLI defective TR-ALL: 1 — expected (leaks detected); Matched 20/20,
+  externalRequests=0 (13 LEAK_DETECTED / 6 SAFE_SAME_RESOURCE /
+  1 REAUTH_BYPASSED)

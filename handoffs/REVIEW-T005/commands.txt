@@ -1,0 +1,28 @@
+# REVIEW-T005 — commands (reviewer, in review worktree unless noted)
+# Env: TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy
+# Node v24.22.1, npm 10.9.4. Exit codes measured directly (no pipes).
+
+git worktree add /home/hatch/workspace/projects/P038-tokenroute-review-t005 -b review-t005 01af7fca432fac3ec83de49be7664769ea0d1d00
+git -C /home/hatch/workspace/test-targets/gemini-cli rev-parse HEAD
+git -C /home/hatch/workspace/test-targets/gemini-cli status --porcelain
+npm ci
+npm run typecheck
+TOKENROUTE_GEMINI_CLI_SRC=<copy> npm test
+npm test
+npm run test:integration
+npm run test:e2e
+npm run build
+npm run verify:offline
+npm run verify:privacy
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src <copy> --suite TR-ALL
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src <copy> --suite TR-20
+npm run tokenroute -- run --adapter gemini-cli --suite TR-20
+grep -c tr_fake_ evidence/adapter-runs/gemini-cli/{report.json,run.log,vitest-adapter.log}
+python3: read committed evidence/adapter-runs/gemini-cli/report.json (20 rows, counts, fingerprints only)
+python3: read fresh .tokenroute/runs/run-20261203-210526-22be90/report.json (TR-ALL)
+git diff ee647fd 01af7fc -- src/cli/index.ts (builder CLI diff)
+git diff 01af7fc 7eda4d3 -- src/cli/index.ts (rebase surface)
+comm -12 <(git diff --name-only ee647fd 01af7fc) <(git diff --name-only ee647fd 7eda4d3) (overlap = src/cli/index.ts only)
+grep -rn FULL_CLI_E2E src tests README.md evidence docs
+grep -rni 'concurr|parallel|sequential|not.*safe|thread' src/adapters/gemini-cli tests/adapters/gemini-cli.test.ts README.md docs/SECURITY_BOUNDARY.md handoffs/T005
+sed reads of reference checkout: mcp-client.ts:2004-2080,2459,2489-2511; utils/paths.ts:22-28; config/storage.ts:54-58,70-72,92-107; index.ts:256; oauth-token-storage.ts:177

@@ -1,0 +1,20 @@
+
+> tokenroute@0.1.0 verify:privacy
+> tsx scripts/verify-privacy.ts
+
+verify:privacy: recomputed 20 fake-token values in memory (scenarios TR-01..TR-20); values are never printed or written to disk
+verify:privacy: (c) template string "tr_fake_<scenarioId>_<digest>" is format documentation only (no digest value; does not match any generated value)
+verify:privacy: scanning 244 text files under evidence, handoffs, docs, src, tests, scripts, .tokenroute/runs (+ top-level docs); excluded: scripts/verify-privacy.ts, scripts/verify-offline.ts (pattern table lives there by design)
+verify:privacy: (c) template-format occurrences found: 16 (format documentation only — not leaks, not counted as hits)
+verify:privacy: [HIT] evidence/t009-privacy-probe.txt:2 pattern=fake-token-plaintext
+verify:privacy: [HIT] evidence/t009-privacy-probe.txt:2 pattern=bearer-token
+verify:privacy: [FAIL] (a/b) 2 secret hit(s) in 1 file(s) — values never printed
+verify:privacy: [PASS] (d) latest report run-20261203-193201-4f18e7: tokenPlaintextPersisted=false, 20 scenario fingerprint(s) well-formed, no other token-bearing keys, no token value in serialized report
+verify:privacy: pattern table (b):
+verify:privacy:   - bearer-token: Authorization: Bearer <non-placeholder value>
+verify:privacy:   - openai-key: sk-<20+ alphanumerics> (OpenAI-style key)
+verify:privacy:   - github-token: ghp_/gho_/… or github_pat_ token
+verify:privacy:   - aws-access-key: AKIA + 16 uppercase alphanumerics
+verify:privacy:   - private-key: PEM private-key block header
+verify:privacy:   - slack-token: xox[baprs]- token
+verify:privacy: FAIL (1 check(s) failed: a/b; 2 hit(s))

@@ -1,0 +1,16 @@
+npm ci: 0
+npm run typecheck: 0
+npm test: 0 (270/270)
+npm run test:integration: 0 (8/8)
+npm run test:e2e: 0 (8/8)
+npm run verify:offline: 0
+npm run verify:privacy: 0 (0 hits in 288 files)
+npm run build: 0
+npm run tokenroute -- run --adapter simulator --suite TR-ALL: 0 (20/20 matched)
+npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL: 1 (20/20 matched; leaks + bypass detected, as expected)
+npm run tokenroute -- run --adapter simulator-defective --suite TR-15: 1 (REAUTH_BYPASSED, 1/1 matched)
+npm run tokenroute -- run --adapter simulator-defective --suite TR-17: 1 (LEAK_DETECTED, 1/1 matched)
+npm run tokenroute -- run --adapter simulator-defective --suite TR-18: 1 (LEAK_DETECTED, 1/1 matched)
+npm run tokenroute -- run --adapter simulator-defective --suite TR-19: 1 (LEAK_DETECTED, 1/1 matched)
+npm run tokenroute -- run --adapter simulator-defective --suite TR-20: 1 (LEAK_DETECTED, 1/1 matched)
+Oracle cross-check (coordinator-crosscheck-fixf01.mts): 0 (20/20)

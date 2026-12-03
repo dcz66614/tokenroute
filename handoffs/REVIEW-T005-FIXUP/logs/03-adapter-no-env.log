@@ -1,0 +1,13 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-review-t005-fixup[39m
+
+[90mstdout[2m | tests/adapters/gemini-cli.test.ts
+[22m[39mgemini-cli tests: real-path suite SKIPPED — set TOKENROUTE_GEMINI_CLI_SRC to a verified checkout with a built packages/core/dist (npm install && npm run build in a scratch copy).
+
+ [32m✓[39m tests/adapters/gemini-cli.test.ts [2m([22m[2m13 tests[22m[2m | [22m[33m9 skipped[39m[2m)[22m[32m 18[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[2m | [22m[33m9 skipped[39m[90m (13)[39m
+[2m   Start at [22m 21:11:21
+[2m   Duration [22m 517ms[2m (transform 255ms, setup 0ms, import 305ms, tests 18ms, environment 0ms)[22m
+

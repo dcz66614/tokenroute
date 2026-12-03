@@ -1,0 +1,16 @@
+=== T008 license review (license-checker --summary) ===
+├─ MIT: 167
+├─ ISC: 13
+├─ Apache-2.0: 6
+├─ BSD-3-Clause: 3
+├─ CC-BY-4.0: 1
+├─ BSD-2-Clause: 1
+└─ UNLICENSED: 1
+
+
+=== non-permissive detail ===
+tokenroute@0.1.0 => "UNLICENSED"
+total packages: 192
+
+=== T001 baseline ===
+T001 lockfile scan: 0 unknown / 0 copyleft (PROGRESS.md); package.json / package-lock.json unchanged in this task (git diff empty — see handoff)

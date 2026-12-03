@@ -1,0 +1,7 @@
+npm ci --legacy-peer-deps: exit 0
+npm run typecheck: exit 0
+adapter tests with TOKENROUTE_GEMINI_CLI_SRC: exit 0 (13/13)
+adapter tests without env var: exit 0 (4 passed / 9 skipped)
+npm test (full vitest, env var set): exit 0 (289/289)
+grep -rn "P038-tokenroute-t005" tests/: exit 1 (zero hits)
+ls ~/.gemini/mcp-oauth-tokens.json: no such file (as expected)

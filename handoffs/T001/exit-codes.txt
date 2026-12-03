@@ -1,0 +1,11 @@
+npm ci: 0
+npm run typecheck: 0
+npm test: 0
+npm run build: 0
+npm run tokenroute -- --help: 0
+npm run verify:offline: 0
+npm run verify:privacy: 0
+npx playwright install chromium: 0
+chromium.launch() smoke test: 0
+git clone --depth 1 https://github.com/google-gemini/gemini-cli: 0
+npm install (plain, x2): 1 (arborist TypeError edgesOut — see evidence/environment/T001.md §2; superseded by --legacy-peer-deps install, exit 0)

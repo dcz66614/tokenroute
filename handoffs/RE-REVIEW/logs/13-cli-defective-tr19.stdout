@@ -1,0 +1,13 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator-defective --suite TR-19
+
+TokenRoute 0.1.0
+Adapter: simulator-defective 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-19 (1 scenario(s))
+
+TR-19  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+Note: simulator-defective is expected to leak or bypass re-authorization; exit 1 reports the detected leak(s) or re-auth bypass(es), not a failure of the detection.

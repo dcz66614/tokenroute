@@ -1,0 +1,64 @@
+# P038-T005 — commands run (worktree /home/hatch/workspace/projects/P038-tokenroute-t005 unless noted)
+# Exit codes in exit-codes.txt. All paths absolute. No command modified the reference checkout.
+
+# --- setup ---
+git -C /home/hatch/workspace/projects/P038-tokenroute worktree add /home/hatch/workspace/projects/P038-tokenroute-t005 -b t005 ee647fd
+git -C /home/hatch/workspace/test-targets/gemini-cli rev-parse HEAD
+git -C /home/hatch/workspace/test-targets/gemini-cli status --short
+cd /home/hatch/workspace/projects/P038-tokenroute-t005 && npm ci --legacy-peer-deps
+
+# --- pre-fix baselines (worktree, main ee647fd) ---
+npm run typecheck
+npm run build
+npm test
+npm run test:integration
+npm run test:e2e
+npm run verify:offline
+npm run verify:privacy
+
+# --- Step 1: source investigation (reference checkout, read-only) ---
+grep -rn "createTransport" packages/core/src/tools/mcp-client.ts packages/cli/src/commands/mcp/list.ts
+grep -n "export async function createTransport" packages/core/src/tools/mcp-client.ts
+grep -n "connectToMcpServer\|new Client\|createTransport\|client.connect" packages/core/src/tools/mcp-client.ts
+grep -rn "getMcpOAuthTokensPath\|getGlobalRuntimeDir\|getGlobalGeminiDir" packages/core/src/config/storage.ts
+grep -n "export function homedir" -A 6 packages/core/src/utils/paths.ts
+grep -n "getValidTokenWithMetadata" packages/core/src/mcp/oauth-provider.ts
+
+# --- scratch copy of the checkout (build input, NOT in git) ---
+rm -rf /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy
+cp -a /home/hatch/workspace/test-targets/gemini-cli /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy
+cd /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy && git rev-parse HEAD
+cd /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy && npm install --no-audit --no-fund
+cd /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy/packages/core && npm run build
+node -e "import('./dist/index.js').then(m => {...typeof checks for createTransport/connectToMcpServer/MCPOAuthTokenStorage...})"
+
+# --- Step 1 probes (scratch, .tokenroute/ in the worktree, gitignored) ---
+npx tsx .tokenroute/probe-connect.mts
+npx tsx .tokenroute/probe-gemini-real.mts
+npx tsx .tokenroute/probe-gemini-proxy.mts
+
+# --- Step 2a: build + test (worktree) ---
+npm run typecheck
+npm run test:adapter -- gemini-cli
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm run test:adapter -- gemini-cli
+
+# --- Step 2a: CLI acceptance (plan section 14) ---
+npm run tokenroute -- run --adapter gemini-cli --suite TR-20
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy --suite TR-20
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy --suite TR-ALL --format json --output evidence/adapter-runs/gemini-cli
+
+# --- evidence hygiene ---
+grep -c "tr_fake_" evidence/adapter-runs/gemini-cli/run.log evidence/adapter-runs/gemini-cli/vitest-adapter.log evidence/adapter-runs/gemini-cli/report.json
+
+# --- post-fix full acceptance set (worktree) ---
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm run typecheck
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm test
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm run test:integration
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm run test:e2e
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm run build
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm run verify:offline
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm run verify:privacy
+npm test
+git -C /home/hatch/workspace/test-targets/gemini-cli rev-parse HEAD
+git -C /home/hatch/workspace/test-targets/gemini-cli status --short
+git status --short

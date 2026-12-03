@@ -1,0 +1,16 @@
+=== CMD 1: npm run test:adapter -- simulator ===
+cmd1_exit=0
+=== CMD 2: npm run tokenroute -- run --adapter simulator --suite TR-ALL ===
+cmd2_exit=0
+=== CMD 3: npm run typecheck ===
+cmd3_exit=0
+=== CMD 4: npm test (full regression) ===
+cmd4_exit=0
+=== CMD 5: npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL (expected exit 1) ===
+cmd5_exit=1
+=== CMD 6: exit-code spot checks ===
+cmd6a_tr20_exit=0
+cmd6b_gemini_exit=3
+cmd6c_badadapter_exit=2
+cmd6d_badsuite_exit=2
+cmd6e_report_exit=2

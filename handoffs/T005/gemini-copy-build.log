@@ -1,0 +1,13 @@
+
+> @google/gemini-cli-core@0.73.0-nightly.20261123.gaafdfdfb5 build
+> node ../../scripts/build_package.js
+
+Running chrome devtools MCP bundling...
+
+> @google/gemini-cli-core@0.73.0-nightly.20261123.gaafdfdfb5 bundle:browser-mcp
+> node scripts/bundle-browser-mcp.mjs
+
+Sanitizing hardcoded API key in: /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy/packages/core/dist/bundled/chrome-devtools-mcp.mjs
+Sanitizing hardcoded API key in: /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy/packages/core/dist/bundled/third_party/index.js
+Successfully copied files.
+Copied documentation to dist/docs

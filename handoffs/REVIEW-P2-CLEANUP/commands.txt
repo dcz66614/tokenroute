@@ -1,0 +1,50 @@
+# Commands (run in worktree /home/hatch/workspace/projects/P038-tokenroute-review-p2-cleanup, unless noted)
+
+# Setup (fresh worktree at the builder tip; new branch review-p2-cleanup)
+git worktree add ~/workspace/projects/P038-tokenroute-review-p2-cleanup -b review-p2-cleanup 8ef4cd9
+# node_modules is per-worktree and gitignored: copied from the builder
+# worktree instead of reinstalling (untracked, enters no commit)
+cp -a ~/workspace/projects/P038-tokenroute-fix-p2-cleanup/node_modules ./node_modules
+
+# Diff-scope verification
+git diff c85bcd2..8ef4cd9 --stat
+git diff c85bcd2..8ef4cd9 -- src/ release/   # empty = no prod/release change
+
+# Spec texts read from disk (not from the handoff)
+# ~/workspace/verify/p038/PROJECT_BOOK.md (§11 exit codes, §13 rule 7, §15)
+# ~/workspace/verify/p038/IMPLEMENTATION_PLAN.md (§8.2)
+# ~/workspace/P038_FINAL_REVIEW_R1_VERDICT.md (P2-R1-03)
+
+# Independent re-runs (logs 01, 02, 04; full log capture script:
+# /tmp/review-p2-cleanup-capture.sh)
+npm run typecheck
+npx vitest run tests/integration/cleanup-failure.test.ts
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npx vitest run
+
+# Fail-first mutation (log 03): temporarily replace
+# `new CleanupFailingSimulatorAdapter(mountSrc)` with
+# `new RecordingSimulatorAdapter()` at line 285 of the main test, run
+# the file, confirm it fails, restore byte-identical from backup
+# (SHA-256 verified before/after: e60c7863…), re-run green.
+# This is the reviewer's only test-file write; no permanent edit.
+npx vitest run tests/integration/cleanup-failure.test.ts   # mutated file
+npx vitest run tests/integration/cleanup-failure.test.ts   # restored file
+
+# clean exit-2 independent reproduction (log 05; probe script in /tmp,
+# NOT committed; mounts unmounted in a trap, verified empty after):
+# leftover marked profile in .tokenroute/tmp/ + bind-mount + real CLI clean.
+bash /tmp/clean-exit2-review-probe.sh
+# First probe attempt exited 0 ("skipped unmarked: 1") because the
+# mount source lacked the marker; the script was fixed to plant the
+# marker in the mount source (as the test does) and re-run: exit 2.
+
+# Final-state checks (log 06)
+mount | grep tokenroute   # expect empty
+ls -la .tokenroute/tmp/   # expect empty
+git status --short        # expect only this review's own files
+
+# Commits (builder pattern: report commit, then handoff-metadata commit)
+git add review/REVIEW-P2-CLEANUP.md
+git commit -m "P038 REVIEW-P2-CLEANUP: independent review of cleanup-failure regression test (R1 P2-R1-03) — PASS"
+git add handoffs/REVIEW-P2-CLEANUP/
+git commit -m "P038 REVIEW-P2-CLEANUP: handoff metadata (review commit 65c3409)"

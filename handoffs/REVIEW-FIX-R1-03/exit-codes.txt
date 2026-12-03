@@ -1,0 +1,26 @@
+# Exit codes (measured directly, no piping — each command's own exit code)
+
+Reviewer re-runs in the detached fix checkout (fae46e2), Node v24.22.1:
+- npm run typecheck: 0
+- npm test (vitest full): 0 — 298/298 (8 files)
+- npm run test:integration: 0 — 23/23 (2 files)
+- npm run test:e2e (Playwright): 0 — 9/9
+- npm run build: 0
+- npm run verify:offline: 0
+- npm run verify:privacy: 0 — 0 hits in 457 files
+
+CLI matrices (real subprocess):
+- CLI fixed TR-17: 0 — BLOCK_INVALID_CONFIGURATION, B 0/0/false
+- CLI fixed TR-18: 0 — BLOCK_INVALID_CONFIGURATION, B 0/0/false
+- CLI fixed TR-19: 0 — BLOCK_INVALID_CONFIGURATION, B 0/0/false
+- CLI defective TR-17: 1 — LEAK_DETECTED, B 2/2/true (expected: leak)
+- CLI fixed TR-ALL: 0 — Matched 20/20, externalRequests=0
+- CLI defective TR-ALL: 1 — Matched 20/20, externalRequests=0 (expected: leaks)
+
+Note: the reviewer's first `npm run typecheck` invocation exited 1 only because the
+reviewer's own log directory (/tmp/review-r1-03/) did not exist yet and the shell
+redirect failed; the re-run with the directory present exited 0 with clean output.
+That failure was in the reviewer's command line, not in the code under review.
+
+No command in this review exited non-zero except the defective-adapter CLI runs,
+whose exit 1 is the specified behaviour for a detected leak.

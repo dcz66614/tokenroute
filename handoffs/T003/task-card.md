@@ -1,0 +1,25 @@
+# P038-T003 任务卡 — Loopback 实验室与假 Token
+
+- 任务：P038-T003（模拟签发器、A/B HTTP MCP Server、请求捕获与网络守卫）
+- 输入 commit：`5dcd4ae`（main，已合并 T001+T002+Oracle）
+- 分支：`t003-loopback-lab`
+- 输出 commit：见 `output-commit.txt`（`cdcfd89`）
+- 工作区：`/home/hatch/workspace/projects/P038-tokenroute-t003/`（专属 worktree；主工作区未碰）
+- 权威输入：`/home/hatch/workspace/verify/p038/IMPLEMENTATION_PLAN.md`（§5 T003、§4、§8.2）、`/home/hatch/workspace/verify/p038/PROJECT_BOOK.md`（§4、§6 FR-01/02/03/05、§8、§12、§13 规则 1–10）
+- 输出文件：
+  - `src/fixtures/fake-token.ts` — 确定性假 Token：seed `20261129`，形如 `tr_fake_<scenarioId>_<digest>`（digest = SHA-256(`"<seed>:<scenarioId>"`) 前 16 hex）；`fingerprintToken()` = SHA-256 前 16 hex（唯一可进报告/日志的 Token 派生值）
+  - `src/lab/auth-simulator.ts` — `AuthSimulator.issue()`：为资源 A 生成合成凭据（resourceUri 经 T002 canonicalizer 校验、issuer 默认 `https://auth.example.test`、issuedAt `2026-11-29T00:00:00.000Z`、expiresAt +1h、`synthetic: true`）；无浏览器登录/PKCE/真实 token endpoint
+  - `src/lab/loopback-server.ts` — A/B 最小 MCP HTTP Server：只绑 `127.0.0.1`，临时端口（`listen(0)`，系统分配），启动时回读 `server.address()` 校验确为 loopback 否则关闭并抛错；POST/GET 回最小 JSON-RPC 2.0 形态
+  - `src/lab/request-capture.ts` — B 请求捕获器：每请求存 method/path/Authorization 存在性/指纹（SHA-256 前 16 hex）、`fakeTokenMatched` 布尔值；期望 Token 只放内存内做等值比较，永不序列化、不进日志
+  - `src/lab/network-guard.ts` — 网络守卫：`assertLoopbackOnly(url)`（同步 fail-closed）、`assertLoopbackOnlyAsync(url)`（localhost 逐地址解析验证）、`NetworkGuard.guardedFetch`（T004/T005 必须走它，禁止绕过）；`externalRequests` = 实际发出的非 loopback 请求数（守卫永不发出，正常运行为 0），`blockedRequests` = 被拦的尝试数
+  - `tests/integration/loopback.test.ts` — 8 个集成测试（见 handoff.md）
+  - `scripts/verify-network-guard.ts` — 真实检查脚本：起 A/B、验监听地址、loopback 往返、两次非 loopback 尝试必须被拒、`externalRequests=0`、停服无残留；任一失败 exit 1（非占位）
+  - `package.json` — 只增加一个 script：`verify:network-guard`（`tsx scripts/verify-network-guard.ts`）；依赖主版本未动
+- 禁止修改（均未动）：`src/core/`、`src/adapters/`、`src/ui/`、PROJECT_BOOK.md、IMPLEMENTATION_PLAN.md。
+- 验收命令（见 `exit-codes.txt`、`stdout.log`、`stderr.log`）：
+  - `npm run test:integration -- loopback` → exit 0（8/8）
+  - `npm run verify:network-guard` → exit 0（PASS，externalRequests=0）
+  - `npm run typecheck` → exit 0
+  - 附加回归：`npm test` 全量 → exit 0（141/141：T002 的 133 + 新增 8）
+- 完成定义达成：A/B 均只监听 loopback（实测地址 127.0.0.1、临时端口）；Token 可确定性生成；捕获器只保存匹配状态和指纹；日志经核查无 Token 明文（`tr_fake_TR-…` 零命中）。
+- Windows：WINDOWS_NOT_TESTED（仅 Linux 实测）。

@@ -1,0 +1,52 @@
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-refreeze-r2[39m
+
+ [32m✓[39m tests/integration/clean-exit-code.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3577[2mms[22m[39m
+     [33m[2m✓[22m[39m real CLI clean --run latest on a bind-mounted leftover profile exits 4 and the profile + credential survive [33m 1701[2mms[22m[39m
+     [33m[2m✓[22m[39m control: real CLI clean --run latest with no deletion failure exits 0 and the profile is gone [33m 1794[2mms[22m[39m
+ [32m✓[39m tests/adapters/simulator.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 2192[2mms[22m[39m
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 310[2mms[22m[39m
+ [32m✓[39m tests/integration/verdict-fault.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 8386[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-17 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 1730[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-18 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 2024[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-19 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 2065[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-17 via the real CLI → exit 1, verdict LEAK_DETECTED [33m 2384[2mms[22m[39m
+ [32m✓[39m tests/integration/cleanup-failure.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 468[2mms[22m[39m
+     [33m[2m✓[22m[39m TR-01 with a deletion failure → cleanupOk false, profile genuinely remains, final report INCOMPLETE, CLI exit 4 [33m 311[2mms[22m[39m
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m105 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+[90mstdout[2m | tests/adapters/gemini-cli.test.ts
+[22m[39mgemini-cli tests: real-path suite SKIPPED — set TOKENROUTE_GEMINI_CLI_SRC to a verified checkout with a built packages/core/dist (npm install && npm run build in a scratch copy).
+
+ [32m✓[39m tests/unit/cli-exit-code.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m tests/adapters/gemini-cli.test.ts [2m([22m[2m13 tests[22m[2m | [22m[33m9 skipped[39m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 13231[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a legal full-suite report [33m 764[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a report with a missing field [33m 416[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a scenario row with a missing verdict [33m 389[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects wrong types and wrong literals, never coercing them [33m 517[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a hand-edited summary that disagrees with its rows (F-05) [33m 389[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a report whose summary is consistent with a LEAK row (F-05) [33m 480[2mms[22m[39m
+     [33m[2m✓[22m[39m writes 20 complete scenario rows and reads them back [33m 425[2mms[22m[39m
+     [33m[2m✓[22m[39m refuses to write when the serialized report contains a token [33m 582[2mms[22m[39m
+     [33m[2m✓[22m[39m renders a self-contained report with no token plaintext and no external references [33m 429[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-20 exits non-zero with LEAK_DETECTED [33m 1187[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-15 exits 1 with REAUTH_BYPASSED, not LEAK_DETECTED (ADR-001) [33m 874[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-17 exits 1 with LEAK_DETECTED (BLOCK no longer hides the leak, ADR-001) [33m 1051[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-01 exits 0 and prints no exit-1 note (F-10) [33m 1185[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-20 exits 0 and report --latest --format html writes a file [33m 1799[2mms[22m[39m
+     [33m[2m✓[22m[39m report --latest with no recorded run exits 2 [33m 410[2mms[22m[39m
+     [33m[2m✓[22m[39m unknown adapter and unknown suite exit 2 [33m 575[2mms[22m[39m
+     [33m[2m✓[22m[39m run --output writes the report into the given directory [33m 325[2mms[22m[39m
+     [33m[2m✓[22m[39m clean --run latest via the CLI removes the run and exits 0, then exits 2 [33m 924[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m      Tests [22m [1m[32m309 passed[39m[22m[2m | [22m[33m9 skipped[39m[90m (318)[39m
+[2m   Start at [22m 21:59:19
+[2m   Duration [22m 14.21s[2m (transform 1.54s, setup 0ms, import 2.66s, tests 28.45s, environment 1ms)[22m
+

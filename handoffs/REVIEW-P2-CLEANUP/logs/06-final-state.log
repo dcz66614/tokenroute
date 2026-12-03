@@ -1,0 +1,14 @@
+--- mounts (expect none) ---
+(no tokenroute mounts)
+--- .tokenroute/tmp (expect empty) ---
+total 0
+drwxrwx--- 1 root root  0 Dec  3 21:35 .
+drwxrwx--- 1 root root 14 Dec  3 21:32 ..
+--- git status (expect clean) ---
+?? handoffs/REVIEW-P2-CLEANUP/
+(empty above = clean)
+8ef4cd9 P038 FIX-P2-CLEANUP: handoff metadata (output commit f4e0c3b)
+f4e0c3b P038 FIX-P2-CLEANUP: regression test for temp-profile deletion failure (R1 P2-R1-03)
+c85bcd2 P038-T005: independent re-review (PASS, both P2 fix-ups verified)
+8ef4cd939a9228d843a76b8d6fa1a604bbb40f02
+review-p2-cleanup

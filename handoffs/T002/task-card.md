@@ -1,0 +1,21 @@
+# P038-T002 任务卡 — 类型契约与 URI 身份内核
+
+- 任务：P038-T002（类型、输入验证、canonical resource URI、issuer 精确比较、裁决函数）
+- 输入 commit：`cec4856`（main）
+- 分支：`t002-uri-kernel`
+- 输出 commit：见 `output-commit.txt`（`f7f0df7`）
+- 权威输入：`/home/hatch/workspace/verify/p038/IMPLEMENTATION_PLAN.md`（§5 T002、§4.1、§8.1）、`/home/hatch/workspace/verify/p038/PROJECT_BOOK.md`（§5、§8、§10.2）
+- 输出文件：
+  - `src/core/types.ts` — 核心类型（ResourceIdentity、CredentialBinding、CredentialFixture、ReconnectObservation、Verdict、BindingAction/Reason、IssuerCheck、BindingDecision）
+  - `src/core/resource-uri.ts` — `canonicalizeResourceUri(raw)`
+  - `src/core/binding.ts` — `compareCredentialBinding(stored, current)`
+  - `src/core/verdict.ts` — `decideVerdict` 与纯函数判定谓词（全部 7 个 verdict 值可达）
+  - `src/core/validate.ts` — 输入验证（`validateCredentialBinding`、`isValidResourceUri`、`presentIssuer`）
+  - `tests/unit/resource-uri.test.ts` — 35 个测试
+  - `tests/unit/binding.test.ts` — 97 个测试（含 TR-01…TR-20 预期 binding 表、全部 verdict 路径、validate 测试）
+- 禁止修改（均未动）：`src/lab/`、`src/adapters/`、`src/ui/`、package.json/package-lock.json、PROJECT_BOOK.md、IMPLEMENTATION_PLAN.md。T001 骨架 scripts/CLI 占位未动。
+- 验收命令（见 `exit-codes.txt`、`stdout.log`、`stderr.log`）：
+  - `npm run test:unit -- resource-uri` → exit 0
+  - `npm run test:unit -- binding` → exit 0
+  - `npm run typecheck` → exit 0
+- 完成定义达成：全部身份规则有独立单元测试；core 不接触文件系统或网络；无任何网络请求；日志/报告无 Token 明文（测试只用合成占位 issuer 与 loopback/`.test` 主机名）。

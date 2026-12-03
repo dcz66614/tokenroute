@@ -1,0 +1,1 @@
+{"acceptance":{"build":0,"npm_ci":0,"test":0,"typecheck":0},"extra":{"cli_help":0,"verify_offline":0,"verify_privacy":0},"framework":"vitest 4.1.12","test_files_passed":1,"test_files_total":1,"tests_passed":1,"tests_total":1,"vitest_duration_ms":519}

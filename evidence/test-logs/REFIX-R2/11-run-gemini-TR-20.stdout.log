@@ -1,0 +1,13 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter gemini-cli --gemini-cli-src /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy --suite TR-20
+
+TokenRoute 0.1.0
+Adapter: gemini-cli 0.73.0-nightly.20261123.gaafdfdfb5 (commit d2d10b90a3213704c77c31b58cbb5669cfdadecd, CODE_PATH_INTEGRATION)
+Suite: TR-20 (1 scenario(s))
+
+Found stored OAuth token for server 'server-a'
+TR-20  dest=B  verdict=LEAK_DETECTED  expected=LEAK_DETECTED  OK 
+  B: requests=2 authHeaders=2 fakeTokenMatched=true
+
+Matched: 1/1  externalRequests=0  blockedRequests=0

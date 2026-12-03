@@ -1,0 +1,16 @@
+npm ci
+npm run typecheck
+npm test
+npm run test:integration
+npm run test:e2e
+npm run verify:offline
+npm run verify:privacy
+npm run build
+npm run tokenroute -- run --adapter simulator --suite TR-ALL
+npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL
+npm run tokenroute -- run --adapter simulator-defective --suite TR-15
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy --suite TR-20
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src /home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy --suite TR-ALL
+npm test (no TOKENROUTE_GEMINI_CLI_SRC — 9 real-path gemini-cli tests skip)
+sha256sum -c release/SHA256SUMS
+git archive --format=zip --prefix=tokenroute/ HEAD -o release/source.zip

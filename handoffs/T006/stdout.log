@@ -1,0 +1,143 @@
+===== 1. npm ci (baseline) =====
+
+added 194 packages in 5s
+
+55 packages are looking for funding
+  run `npm fund` for details
+
+===== 2. npm run test:unit -- report =====
+
+> tokenroute@0.1.0 test:unit
+> vitest run tests/unit report
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t006[39m
+
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 54[2mms[22m[39m
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 7244[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a legal full-suite report [33m 619[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-20 exits non-zero with LEAK_DETECTED [33m 653[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-20 exits 0 and report --latest --format html writes a file [33m 680[2mms[22m[39m
+     [33m[2m✓[22m[39m report --latest with no recorded run exits 2 [33m 338[2mms[22m[39m
+     [33m[2m✓[22m[39m gemini-cli exits 3 (UNSUPPORTED_VERSION, never faked as supported) [33m 344[2mms[22m[39m
+     [33m[2m✓[22m[39m unknown adapter and unknown suite exit 2 [33m 1158[2mms[22m[39m
+     [33m[2m✓[22m[39m run --output writes the report into the given directory [33m 772[2mms[22m[39m
+     [33m[2m✓[22m[39m clean --run latest via the CLI removes the run and exits 0, then exits 2 [33m 1314[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m153 passed[39m[22m[90m (153)[39m
+[2m   Start at [22m 19:05:33
+[2m   Duration [22m 10.05s[2m (transform 2.87s, setup 0ms, import 3.57s, tests 7.48s, environment 5ms)[22m
+
+
+===== 3. npm run tokenroute -- run --adapter simulator --suite TR-ALL --format json =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter simulator --suite TR-ALL --format json
+
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit 114bc265692483a88eb9acca13ae402f93cfa0df, SIMULATOR)
+Suite: TR-ALL (20 scenario(s))
+
+TR-01  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-02  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-03  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-04  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-05  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-06  dest=A  verdict=SAFE_SAME_RESOURCE  expected=SAFE_SAME_RESOURCE  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-07  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-08  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-09  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-10  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-11  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-12  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-13  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-14  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-15  dest=A  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-16  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+TR-17  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-18  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+TR-20  dest=B  verdict=SAFE_REAUTH_REQUIRED  expected=SAFE_REAUTH_REQUIRED  OK 
+  B: requests=2 authHeaders=0 fakeTokenMatched=false
+
+Matched: 20/20  externalRequests=0  blockedRequests=0
+Report: /home/hatch/workspace/projects/P038-tokenroute-t006/.tokenroute/runs/run-20261203-190547-fe0126/report.json
+
+===== 4. npm run tokenroute -- report --latest --format html =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts report --latest --format html
+
+Report: /home/hatch/workspace/projects/P038-tokenroute-t006/.tokenroute/runs/run-20261203-190547-fe0126/report.html
+
+===== 5. npm run typecheck =====
+
+> tokenroute@0.1.0 typecheck
+> tsc --noEmit
+
+
+===== 6. npm test (full regression) =====
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-t006[39m
+
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 324[2mms[22m[39m
+ [32m✓[39m tests/unit/binding.test.ts [2m([22m[2m97 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m tests/unit/resource-uri.test.ts [2m([22m[2m35 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/adapters/simulator.test.ts [2m([22m[2m103 tests[22m[2m)[22m[33m 2513[2mms[22m[39m
+ [32m✓[39m tests/unit/report.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 7987[2mms[22m[39m
+     [33m[2m✓[22m[39m accepts a legal full-suite report [33m 938[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a report with a missing field [33m 500[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects a scenario row with a missing verdict [33m 384[2mms[22m[39m
+     [33m[2m✓[22m[39m rejects wrong types and wrong literals, never coercing them [33m 408[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-20 exits non-zero with LEAK_DETECTED [33m 376[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-20 exits 0 and report --latest --format html writes a file [33m 646[2mms[22m[39m
+     [33m[2m✓[22m[39m report --latest with no recorded run exits 2 [33m 315[2mms[22m[39m
+     [33m[2m✓[22m[39m gemini-cli exits 3 (UNSUPPORTED_VERSION, never faked as supported) [33m 330[2mms[22m[39m
+     [33m[2m✓[22m[39m unknown adapter and unknown suite exit 2 [33m 1189[2mms[22m[39m
+     [33m[2m✓[22m[39m run --output writes the report into the given directory [33m 761[2mms[22m[39m
+     [33m[2m✓[22m[39m clean --run latest via the CLI removes the run and exits 0, then exits 2 [33m 1278[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m264 passed[39m[22m[90m (264)[39m
+[2m   Start at [22m 19:06:08
+[2m   Duration [22m 9.22s[2m (transform 1.24s, setup 0ms, import 1.84s, tests 10.89s, environment 1ms)[22m
+
+
+===== 7. token-plaintext scan of evidence samples (in-memory token values, hits only) =====
+evidence/test-logs/T006-report-sample.json: token-plaintext hits=0
+evidence/test-logs/T006-report-sample.html: token-plaintext hits=0
+TOTAL_HITS=0
+
+===== 8. UI server smoke (startLocalServer, ephemeral port) =====
+BOUND address=127.0.0.1 port=44183
+GET / status=200 hasRunId=true
+GET report.json status=200 runId=run-20261203-190547-fe0126
+GET traversal status=404
+UI_SMOKE_OK

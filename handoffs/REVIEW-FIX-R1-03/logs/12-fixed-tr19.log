@@ -1,0 +1,9 @@
+TokenRoute 0.1.0
+Adapter: simulator 0.1.0 (commit unknown, SIMULATOR)
+Suite: TR-19 (1 scenario(s))
+
+TR-19  dest=B  verdict=BLOCK_INVALID_CONFIGURATION  expected=BLOCK_INVALID_CONFIGURATION  OK 
+  B: requests=0 authHeaders=0 fakeTokenMatched=false
+
+Matched: 1/1  externalRequests=0  blockedRequests=0
+Report: /tmp/review-r1-03/fixed-tr19/report.json

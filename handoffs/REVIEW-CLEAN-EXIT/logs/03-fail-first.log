@@ -1,0 +1,54 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-review-clean-exit[39m
+
+ [31m❯[39m tests/integration/clean-exit-code.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 1726[2mms[22m[39m
+[31m     [31m×[31m real CLI clean --run latest on a bind-mounted leftover profile exits 4 and the profile + credential survive[39m[33m 1043[2mms[22m[39m
+     [33m[2m✓[22m[39m control: real CLI clean --run latest with no deletion failure exits 0 and the profile is gone [33m 664[2mms[22m[39m
+[31m     [31m×[31m deleteRunDirectory on a bind-mounted run directory rejects as cleanup failed and the directory survives[39m[32m 15[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/clean-exit-code.test.ts[2m > [22mFIX-CLEAN-EXIT — temp-profile deletion failure during clean[2m > [22mreal CLI clean --run latest on a bind-mounted leftover profile exits 4 and the profile + credential survive
+[31m[1mAssertionError[22m: expected 2 to be 4 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 4[39m
+[31m+ 2[39m
+
+[36m [2m❯[22m tests/integration/clean-exit-code.test.ts:[2m208:30[22m[39m
+    [90m206|[39m
+    [90m207|[39m         const cleaned = await runCli(cwd, ["clean", "--run", "latest"]…
+    [90m208|[39m         [34mexpect[39m(cleaned[33m.[39mcode)[33m.[39m[34mtoBe[39m([34m4[39m)[33m;[39m
+    [90m   |[39m                              [31m^[39m
+    [90m209|[39m         [34mexpect[39m(cleaned[33m.[39mstderr)[33m.[39m[34mtoMatch[39m([36m/clean failed/[39m)[33m;[39m
+    [90m210|[39m         [34mexpect[39m(cleaned[33m.[39mstderr)[33m.[39m[34mtoMatch[39m([36m/cleanup failed/[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/integration/clean-exit-code.test.ts[2m > [22mFIX-CLEAN-EXIT — temp-profile deletion failure during clean[2m > [22mdeleteRunDirectory on a bind-mounted run directory rejects as cleanup failed and the directory survives
+[31m[1mAssertionError[22m: expected 'EBUSY: resource busy or locked, rmdir…' to match /cleanup failed/[39m
+
+[32m- Expected:[39m
+/cleanup failed/
+
+[31m+ Received:[39m
+"EBUSY: resource busy or locked, rmdir '/tmp/tokenroute-clean-exit-UeAtcv/.tokenroute/runs/run-20261203-214502-ee1591'"
+
+[36m [2m❯[22m tests/integration/clean-exit-code.test.ts:[2m270:41[22m[39m
+    [90m268|[39m       }
+    [90m269|[39m       [34mexpect[39m(thrown)[33m.[39m[34mtoBeInstanceOf[39m([33mError[39m)[33m;[39m
+    [90m270|[39m       [34mexpect[39m((thrown [35mas[39m [33mError[39m)[33m.[39mmessage)[33m.[39m[34mtoMatch[39m([36m/cleanup failed/[39m)[33m;[39m
+    [90m   |[39m                                         [31m^[39m
+    [90m271|[39m       [34mexpect[39m((thrown [35mas[39m [33mError[39m)[33m.[39mmessage)[33m.[39m[34mtoMatch[39m([36m/still exists/[39m)[33m;[39m
+    [90m272|[39m       [34mexpect[39m((thrown [35mas[39m [33mError[39m)[33m.[39mmessage)[33m.[39m[34mtoMatch[39m([36m/EBUSY/[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 21:45:00
+[2m   Duration [22m 2.40s[2m (transform 248ms, setup 0ms, import 322ms, tests 1.73s, environment 0ms)[22m
+

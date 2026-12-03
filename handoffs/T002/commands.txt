@@ -1,0 +1,8 @@
+cd /home/hatch/workspace/projects/P038-tokenroute
+git checkout -b t002-uri-kernel
+npm run test:unit -- resource-uri
+npm run test:unit -- binding
+npm run typecheck
+npx vitest run tests/unit --reporter=json
+git add src/core/types.ts src/core/resource-uri.ts src/core/binding.ts src/core/verdict.ts src/core/validate.ts tests/unit/resource-uri.test.ts tests/unit/binding.test.ts
+git commit -m "P038-T002: core type contract and resource-URI identity kernel"

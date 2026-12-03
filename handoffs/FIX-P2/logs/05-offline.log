@@ -1,0 +1,15 @@
+
+> tokenroute@0.1.0 verify:offline
+> tsx scripts/verify-offline.ts
+
+verify:offline: server A listening on 127.0.0.1:41919
+verify:offline: server B listening on 127.0.0.1:41921
+verify:offline: [PASS] (a) A/B loopback servers listening on 127.0.0.1:41919 and 127.0.0.1:41921 (distinct ports)
+verify:offline: [PASS] (c) loopback round-trip A/B through NetworkGuard: HTTP 200
+verify:offline: non-loopback attempt blocked: 192.168.1.1
+verify:offline: non-loopback attempt blocked: example.com
+verify:offline: [PASS] (c) non-loopback attempts blocked (2/2); externalRequests=0 blockedRequests=2 totalChecked=4
+verify:offline: servers stopped, no residual listener
+verify:offline: [PASS] (b) fixed TR-ALL CLI run exit 0; report run-20261203-194519-5f5bed: 20/20 matched, externalRequests=0, tokenPlaintextPersisted=false
+verify:offline: [PASS] (d) CLI run log contains no public hostname/IP (only 127.0.0.1 loopback references)
+verify:offline: PASS (checks a, b, c, d all passed)

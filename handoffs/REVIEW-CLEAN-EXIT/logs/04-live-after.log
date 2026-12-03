@@ -1,0 +1,16 @@
+== [review] cwd=/tmp/tokenroute-review-clean-probe-9jIHmG
+run exit=0 (expect 0)
+mount applied: 1 match(es)
+CLEAN_EXIT=4
+--- clean output:
+tokenroute: clean failed: run-store: temp profile cleanup failed, directory still exists: /tmp/tokenroute-review-clean-probe-9jIHmG/.tokenroute/tmp/tr-profile-probe (rm failed: EBUSY: resource busy or locked, rmdir '/tmp/tokenroute-review-clean-probe-9jIHmG/.tokenroute/tmp/tr-profile-probe')
+after unmount: profile dir exists: yes
+after unmount: credential.json exists: yes
+after unmount: marker exists: yes
+run dir remaining: 0
+--- control: fresh run + clean with no mount (expect 0)
+run2 exit=0 (expect 0)
+CONTROL_CLEAN_EXIT=0
+Cleaned run run-20261203-214607-6d69cc.
+Temp profiles removed: 1 (skipped unmarked: 0).
+0

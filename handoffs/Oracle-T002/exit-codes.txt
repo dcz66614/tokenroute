@@ -1,0 +1,4 @@
+comparator self-check (node evidence/oracle/reference-comparator.mjs): 0
+all other commands listed in commands.txt (items 1-8): 0
+git check-ignore evidence/oracle/oracle-run.log: 0 (file is ignored by .gitignore:20 *.log; force-added)
+handoff self-check rerun (stdout.log): 0

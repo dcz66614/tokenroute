@@ -1,0 +1,14 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-fix-r1-03[39m
+
+ [32m✓[39m tests/integration/verdict-fault.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 3131[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-17 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 949[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-18 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 671[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-19 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 779[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-17 via the real CLI → exit 1, verdict LEAK_DETECTED [33m 672[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 20:44:55
+[2m   Duration [22m 3.62s[2m (transform 236ms, setup 0ms, import 283ms, tests 3.13s, environment 0ms)[22m
+

@@ -1,0 +1,31 @@
+# Commands (run in worktree /home/hatch/workspace/projects/P038-tokenroute-fix-p2-cleanup, unless noted)
+
+# Setup (new worktree has no node_modules; gitignored, per-worktree)
+git worktree add -b fix-p2-cleanup /home/hatch/workspace/projects/P038-tokenroute-fix-p2-cleanup c85bcd2538afa52eb8857e02a8398cb2f6efeed7
+npm ci --no-audit --no-fund
+
+# Baseline (input commit c85bcd2; log 00 — regenerated in a throwaway
+# worktree at the same commit, then removed)
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npx vitest run
+
+# Post-change acceptance (logs 01, 02, 04)
+npm run typecheck
+npx vitest run tests/integration/cleanup-failure.test.ts
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npx vitest run
+
+# Fail-first mutation check (log 03): temporarily replace
+# `new CleanupFailingSimulatorAdapter(mountSrc)` with
+# `new RecordingSimulatorAdapter()` in the main test, run the file,
+# confirm it fails, restore the file byte-identical (diff-verified),
+# re-run green. See handoff.md §3.
+npx vitest run tests/integration/cleanup-failure.test.ts   # mutated file
+
+# Adjacent-finding probe (log 05; manual script in /tmp, NOT committed):
+# real CLI run, leftover marked profile, bind-mount, real CLI clean.
+./node_modules/.bin/tsx /tmp/clean-probe-script.mts
+
+# Commits (T001 pattern: code commit, then separate handoff-metadata commit)
+git add tests/integration/cleanup-failure.test.ts
+git commit -m "P038 FIX-P2-CLEANUP: regression test for temp-profile deletion failure (R1 P2-R1-03)"
+git add handoffs/FIX-P2-CLEANUP/
+git commit -m "P038 FIX-P2-CLEANUP: handoff metadata (output commit f4e0c3b)"

@@ -1,0 +1,27 @@
+# Exit codes (measured directly, no piping — each command's own exit code)
+
+Review worktree, branch review-p2-cleanup at input 8ef4cd9 (logs 01–06):
+
+- npm run typecheck: 0
+- npx vitest run tests/integration/cleanup-failure.test.ts: 0 — 3/3
+- npx vitest run tests/integration/cleanup-failure.test.ts (MUTATED file,
+  failing adapter swapped for plain recording adapter): 1 — 1 failed /
+  2 passed (fails at `expect(adapter.mountApplied).toBe(true)`)
+- npx vitest run tests/integration/cleanup-failure.test.ts (RESTORED file,
+  byte-identical, SHA-256 e60c7863… before and after): 0 — 3/3
+- TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy
+  npx vitest run (full): 0 — 315/315, 10 files
+
+Independent clean-path reproduction (log 05; manual probe script, NOT a repo test):
+- CLI clean --run latest with a bind-mounted leftover marked profile
+  (genuine deletion failure): 2 — stderr `tokenroute: clean failed:
+  EBUSY: resource busy or locked, rmdir '.../tr-profile-reviewprobe'`,
+  profile and credential file survive (confirms the builder's §4 finding)
+- First probe attempt (marker missing from mount source): 0 —
+  `Cleaned run … Temp profiles removed: 0 (skipped unmarked: 1)` —
+  probe flaw, not a product result; fixed by planting the marker in the
+  mount source exactly as the test does, then re-run: 2 (above)
+
+No other command in this review exited non-zero. No leftover profile
+directories (`.tokenroute/tmp/` empty after every run) and no leaked
+bind mounts (`mount | grep tokenroute` → 0) after all runs.

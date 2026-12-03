@@ -1,0 +1,1 @@
+stderr was merged into each per-command log with 2>&1 (see evidence/test-logs/T008/*.log); no separate stderr stream was captured.

@@ -1,0 +1,32 @@
+{
+  "task": "P038-T002",
+  "branch": "t002-uri-kernel",
+  "outputCommit": "f7f0df76e4e83e290b6db13edfde4d4a50a75978",
+  "runner": "vitest 4.1.12",
+  "totals": {
+    "total": 133,
+    "passed": 133,
+    "failed": 0,
+    "success": true
+  },
+  "files": [
+    {
+      "file": "tests/unit/binding.test.ts",
+      "total": 97,
+      "passed": 97,
+      "failed": 0
+    },
+    {
+      "file": "tests/unit/resource-uri.test.ts",
+      "total": 35,
+      "passed": 35,
+      "failed": 0
+    },
+    {
+      "file": "tests/unit/smoke.test.ts",
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+
+> tokenroute@0.1.0 test:integration
+> vitest run tests/integration
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-refreeze-r2[39m
+
+ [32m✓[39m tests/integration/cleanup-failure.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 369[2mms[22m[39m
+ [32m✓[39m tests/integration/loopback.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 313[2mms[22m[39m
+ [32m✓[39m tests/integration/clean-exit-code.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 3284[2mms[22m[39m
+     [33m[2m✓[22m[39m real CLI clean --run latest on a bind-mounted leftover profile exits 4 and the profile + credential survive [33m 2016[2mms[22m[39m
+     [33m[2m✓[22m[39m control: real CLI clean --run latest with no deletion failure exits 0 and the profile is gone [33m 1209[2mms[22m[39m
+ [32m✓[39m tests/integration/verdict-fault.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 4768[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-17 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 1883[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-18 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 1316[2mms[22m[39m
+     [33m[2m✓[22m[39m fixed TR-19 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION [33m 798[2mms[22m[39m
+     [33m[2m✓[22m[39m defective TR-17 via the real CLI → exit 1, verdict LEAK_DETECTED [33m 694[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m29 passed[39m[22m[90m (29)[39m
+[2m   Start at [22m 21:53:18
+[2m   Duration [22m 5.74s[2m (transform 1.24s, setup 0ms, import 1.61s, tests 8.73s, environment 1ms)[22m
+

@@ -1,0 +1,19 @@
+
+> tokenroute@0.1.0 test:integration
+> vitest run tests/integration
+
+
+ RUN  v4.1.12 /home/hatch/workspace/projects/P038-tokenroute-review-fix-r1-03-check
+
+ ✓ tests/integration/loopback.test.ts (10 tests) 133ms
+ ✓ tests/integration/verdict-fault.test.ts (13 tests) 3690ms
+     ✓ fixed TR-17 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION  721ms
+     ✓ fixed TR-18 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION  803ms
+     ✓ fixed TR-19 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION  1042ms
+     ✓ defective TR-17 via the real CLI → exit 1, verdict LEAK_DETECTED  1042ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  20:49:22
+   Duration  4.53s (transform 597ms, setup 0ms, import 776ms, tests 3.82s, environment 0ms)
+

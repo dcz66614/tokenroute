@@ -1,0 +1,23 @@
+{
+  "task": "P038-T004",
+  "inputCommit": "114bc265692483a88eb9acca13ae402f93cfa0df",
+  "adapterTests": { "file": "tests/adapters/simulator.test.ts", "passed": 103, "failed": 0, "total": 103 },
+  "fullRegression": { "passed": 244, "failed": 0, "total": 244 },
+  "fullRegressionBreakdown": {
+    "unit": 133,
+    "integration": 8,
+    "adapter": 103
+  },
+  "baselineBeforeT004": { "passed": 141, "failed": 0, "total": 141 },
+  "scenarios": { "fixed": "20/20", "defective": "20/20" },
+  "acceptance": {
+    "testAdapterSimulator": 0,
+    "runSimulatorTRALL": 0,
+    "typecheck": 0,
+    "fullNpmTest": 0,
+    "runDefectiveTRALL": 1
+  },
+  "externalRequests": 0,
+  "tokenPlaintextInLogs": false,
+  "windows": "WINDOWS_NOT_TESTED"
+}

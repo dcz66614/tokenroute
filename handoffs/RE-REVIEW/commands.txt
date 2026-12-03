@@ -1,0 +1,24 @@
+# P038 RE-REVIEW — commands actually run (all in ~/workspace/projects/P038-tokenroute-rereview, Node v24.22.1, npm 10.9.4)
+npm ci
+npm run tokenroute -- run --adapter simulator-defective --suite TR-15
+npm run tokenroute -- run --adapter simulator-defective --suite TR-17
+npm run tokenroute -- run --adapter simulator-defective --suite TR-18
+npm run tokenroute -- run --adapter simulator-defective --suite TR-19
+npm run tokenroute -- run --adapter simulator-defective --suite TR-20
+npm run tokenroute -- run --adapter simulator-defective --suite TR-01
+npm run tokenroute -- run --adapter simulator --suite TR-ALL
+npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL
+npx tsx handoffs/RE-REVIEW/logs/oracle-rereview.mts
+npx tsx handoffs/RE-REVIEW/logs/tamper-f05.mts (in-memory tamper of a real report; no copy written to disk)
+npx tsx handoffs/RE-REVIEW/logs/issuer-f07.mts
+npm run typecheck
+npm test
+npm run test:integration
+npm run test:e2e
+npm run verify:offline
+npm run verify:privacy
+npm run build
+ss -ltnp | grep 4173 (before E2E; port free)
+node -e lockfile licence count (package-lock.json packages map, excl. root)
+grep -rn "not built yet|placeholder" README.md (0 hits)
+grep -rn "tr_fake_TR" <re-review logs> (0 hits; no token plaintext in logs)

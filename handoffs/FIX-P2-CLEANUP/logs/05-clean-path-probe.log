@@ -1,0 +1,9 @@
+CLI run exit: 0
+leftover profile: /tmp/clean-probe/.tokenroute/tmp/tr-profile-Gjt5HS exists: true
+mounted
+CLI clean exit (mounted, deletion fails): 2
+CLI clean stderr: "tokenroute: clean failed: EBUSY: resource busy or locked, rmdir '/tmp/clean-probe/.tokenroute/tmp/tr-profile-Gjt5HS'\n"
+profile still exists: true
+unmounted
+profile exists after unmount: true
+CLI clean exit after unmount (run dir already gone): 2 "tokenroute: clean failed: run-store: no TokenRoute runs recorded yet, nothing to clean\n"

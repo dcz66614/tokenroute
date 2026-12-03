@@ -1,0 +1,6 @@
+
+> tokenroute@0.1.0 verify:privacy
+> tsx scripts/verify-privacy.ts
+
+verify:privacy: PLACEHOLDER — privacy gate not yet implemented (T008).
+verify:privacy: no token, profile, or keychain material accessed by this check.

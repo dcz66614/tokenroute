@@ -1,0 +1,58 @@
+--- sha before mutation ---
+e60c786348862b3d77aee698b5c7c8523ec996e71c669f3afcc19245b742c268  tests/integration/cleanup-failure.test.ts
+--- mutated line 285 ---
+    const adapter = new RecordingSimulatorAdapter();
+--- vitest on MUTATED file (expect 1 failed / 2 passed, exit 1) ---
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-review-p2-cleanup[39m
+
+ [31m❯[39m tests/integration/cleanup-failure.test.ts [2m([22m[2m3 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 274[2mms[22m[39m
+     [32m✓[39m clearCredential on a bind-mounted profile genuinely fails: production rm throws, directory and credential survive; after unmount it succeeds[32m 28[2mms[22m[39m
+[31m     [31m×[31m TR-01 with a deletion failure → cleanupOk false, profile genuinely remains, final report INCOMPLETE, CLI exit 4[39m[32m 151[2mms[22m[39m
+     [32m✓[39m TR-01 without a deletion failure → cleanupOk true, profile gone, final report SAFE, CLI exit 0[32m 90[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/integration/cleanup-failure.test.ts[2m > [22mFIX-P2-CLEANUP (R1 P2-R1-03) — temp-profile deletion failure[2m > [22mTR-01 with a deletion failure → cleanupOk false, profile genuinely remains, final report INCOMPLETE, CLI exit 4
+[31m[1mAssertionError[22m: expected undefined to be true // Object.is equality[39m
+
+[32m- Expected:[39m
+true
+
+[31m+ Received:[39m
+undefined
+
+[36m [2m❯[22m tests/integration/cleanup-failure.test.ts:[2m292:36[22m[39m
+    [90m290|[39m       [90m// The simulation was genuinely armed — without this, the[39m
+    [90m291|[39m       [90m// assertions below could pass vacuously.[39m
+    [90m292|[39m       [34mexpect[39m(adapter[33m.[39mmountApplied)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                                    [31m^[39m
+    [90m293|[39m       [34mexpect[39m(adapter[33m.[39mlastProfileDir)[33m.[39mnot[33m.[39m[34mtoBeNull[39m()[33m;[39m
+    [90m294|[39m       [90m// The runner recorded the failure instead of crashing.[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 21:34:54
+[2m   Duration [22m 1.28s[2m (transform 413ms, setup 0ms, import 505ms, tests 274ms, environment 0ms)[22m
+
+mutated-run exit: 1
+--- restore from backup ---
+--- sha after restore ---
+e60c786348862b3d77aee698b5c7c8523ec996e71c669f3afcc19245b742c268  tests/integration/cleanup-failure.test.ts
+--- git status for tests/ (expect empty) ---
+(empty above = byte-identical restore)
+--- vitest on RESTORED file (expect 3/3, exit 0) ---
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute-review-p2-cleanup[39m
+
+ [32m✓[39m tests/integration/cleanup-failure.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 312[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 21:34:57
+[2m   Duration [22m 1.01s[2m (transform 317ms, setup 0ms, import 488ms, tests 312ms, environment 0ms)[22m
+
+restored-run exit: 0

@@ -1,0 +1,5 @@
+npm run test:integration -- loopback: 0
+npm run verify:network-guard: 0
+npm run typecheck: 0
+npm test (full suite, regression check): 0
+npx vitest run tests/integration --reporter=json (test-summary.json source): 0

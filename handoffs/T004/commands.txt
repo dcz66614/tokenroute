@@ -1,0 +1,12 @@
+npm ci
+npm test
+npm run test:adapter -- simulator
+npm run tokenroute -- run --adapter simulator --suite TR-ALL
+npm run typecheck
+npm run tokenroute -- run --adapter simulator-defective --suite TR-ALL
+npm run tokenroute -- run --adapter simulator --suite TR-20
+npm run tokenroute -- run --adapter gemini-cli --suite TR-20
+npm run tokenroute -- run --adapter bogus --suite TR-ALL
+npm run tokenroute -- run --adapter simulator --suite TR-99
+npm run tokenroute -- report --latest --format json
+npm run tokenroute -- run --adapter simulator

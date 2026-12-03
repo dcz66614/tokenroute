@@ -1,0 +1,5 @@
+PROGRESS.md
+evidence/oracle/README.md
+evidence/oracle/expected-bindings.json
+evidence/oracle/oracle-run.log
+evidence/oracle/reference-comparator.mjs

@@ -1,0 +1,12 @@
+
+> tokenroute@0.1.0 verify:network-guard
+> tsx scripts/verify-network-guard.ts
+
+verify:network-guard: server A listening on 127.0.0.1:43441
+verify:network-guard: server B listening on 127.0.0.1:35705
+verify:network-guard: loopback round-trip A/B: HTTP 200
+verify:network-guard: non-loopback attempt blocked: example.com
+verify:network-guard: non-loopback attempt blocked: 192.168.1.1
+verify:network-guard: externalRequests=0 blockedRequests=2 totalChecked=4
+verify:network-guard: servers stopped, no residual listener
+verify:network-guard: PASS

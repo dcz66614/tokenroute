@@ -1,0 +1,81 @@
+===== stdout-npm-ci.log =====
+
+added 194 packages in 6s
+
+55 packages are looking for funding
+  run `npm fund` for details
+
+===== stdout-typecheck.log =====
+
+> tokenroute@0.1.0 typecheck
+> tsc --noEmit
+
+
+===== stdout-test.log =====
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/hatch/workspace/projects/P038-tokenroute[39m
+
+ [32m✓[39m tests/unit/smoke.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 18:40:05
+[2m   Duration [22m 347ms[2m (transform 55ms, setup 0ms, import 81ms, tests 5ms, environment 0ms)[22m
+
+
+===== stdout-build.log =====
+
+> tokenroute@0.1.0 build
+> tsc -b && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.32 kB │ gzip:  0.24 kB
+dist/assets/index-CvLOU47y.js  222.77 kB │ gzip: 69.44 kB
+✓ built in 2.01s
+
+===== stdout-cli-help.log =====
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts --help
+
+TokenRoute 0.1.0
+Credential-destination regression test for MCP clients.
+
+USAGE
+  tokenroute --help
+  tokenroute run --adapter <simulator|gemini-cli> --suite <TR-ALL|TR-NN>
+  tokenroute report --latest --format <json|html>
+  tokenroute clean --run <latest|RUN_ID>
+  tokenroute ui
+
+NOTES
+  T001 placeholder: only --help is implemented. The run/report/clean/ui
+  subcommands are wired in T006. This tool only ever uses synthetic fake
+  tokens, loopback MCP servers (127.0.0.1/::1) and temporary profiles.
+  It never reads a real user HOME, a real Gemini profile, a Keychain,
+  or a real token. See SECURITY.md.
+
+===== stdout-verify-offline.log =====
+
+> tokenroute@0.1.0 verify:offline
+> tsx scripts/verify-offline.ts
+
+verify:offline: PLACEHOLDER — offline gate not yet implemented (T008).
+verify:offline: no runtime network activity performed by this check.
+
+===== stdout-verify-privacy.log =====
+
+> tokenroute@0.1.0 verify:privacy
+> tsx scripts/verify-privacy.ts
+
+verify:privacy: PLACEHOLDER — privacy gate not yet implemented (T008).
+verify:privacy: no token, profile, or keychain material accessed by this check.
+

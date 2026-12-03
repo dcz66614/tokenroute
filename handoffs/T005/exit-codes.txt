@@ -1,0 +1,55 @@
+# P038-T005 — exit codes (each line: <command> => <exit code>)
+# "exit 1" for gemini-cli TR-20 / TR-ALL is the CORRECT outcome: leaks were
+# detected (same convention as simulator-defective), not a failure.
+
+# --- setup ---
+worktree add -b t005 ee647fd => 0
+git rev-parse HEAD (reference checkout) => 0 (d2d10b90a3213704c77c31b58cbb5669cfdadecd)
+git status --short (reference checkout) => 0 (clean)
+npm ci --legacy-peer-deps => 0
+
+# --- pre-fix baselines ---
+npm run typecheck => 0
+npm run build => 0
+npm test => 0 (276/276)
+npm run test:integration => 0 (10/10)
+npm run test:e2e => 0 (9/9)
+npm run verify:offline => 0
+npm run verify:privacy => 0 (0 hits in 426 files)
+
+# --- scratch copy build ---
+cp -a checkout => 0
+git rev-parse HEAD (copy) => 0 (d2d10b90a3213704c77c31b58cbb5669cfdadecd)
+npm install (copy) => 0 (1375 packages)
+npm run build (copy packages/core) => 0
+node -e import dist exports check => 0 (createTransport/connectToMcpServer/MCPOAuthTokenStorage all function)
+
+# --- Step 1 probes ---
+npx tsx .tokenroute/probe-connect.mts => 0 (Client.connect() THREW Zod initialize-validation; capture recorded the token: 1 req / 1 auth / matched)
+npx tsx .tokenroute/probe-gemini-real.mts => 0 (connect A THREW + captured; connect B THREW + captured A's token = leak; createTransport OK)
+npx tsx .tokenroute/probe-gemini-proxy.mts => 0 (connectToMcpServer via shim OK; capture B 2/2 matched; capture A empty)
+
+# --- Step 2a: adapter tests ---
+npm run typecheck => 0
+npm run test:adapter -- gemini-cli (no env) => 0 (107 passed, 9 skipped)
+TOKENROUTE_GEMINI_CLI_SRC=<copy> npm run test:adapter -- gemini-cli => 0 (116 passed: 103 simulator + 13 gemini-cli)
+
+# --- Step 2a: CLI acceptance ---
+npm run tokenroute -- run --adapter gemini-cli --suite TR-20 => 3 (UNSUPPORTED_VERSION, no checkout given)
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src <copy> --suite TR-20 => 1 (LEAK_DETECTED, 1/1 matched, externalRequests=0)
+npm run tokenroute -- run --adapter gemini-cli --gemini-cli-src <copy> --suite TR-ALL --format json --output evidence/adapter-runs/gemini-cli => 1 (20/20 matched, externalRequests=0)
+
+# --- evidence hygiene ---
+grep -c tr_fake_ (run.log, vitest-adapter.log, report.json) => 0 0 0
+
+# --- post-fix full acceptance set (TOKENROUTE_GEMINI_CLI_SRC=<copy> unless noted) ---
+npm run typecheck => 0
+npm test => 0 (289/289)
+npm run test:integration => 0 (10/10)
+npm run test:e2e => 0 (9/9)
+npm run build => 0
+npm run verify:offline => 0
+npm run verify:privacy => 0 (0 hits in 439 files)
+npm test (no env) => 0 (280 passed, 9 skipped)
+git rev-parse HEAD (reference checkout) => 0 (d2d10b90a3213704c77c31b58cbb5669cfdadecd)
+git status --short (reference checkout) => 0 (clean, empty)

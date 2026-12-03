@@ -1,0 +1,44 @@
+
+> tokenroute@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /home/hatch/workspace/projects/P038-tokenroute-review-fix-r1-03-check
+
+ ✓ tests/adapters/simulator.test.ts (103 tests) 1704ms
+ ✓ tests/integration/loopback.test.ts (10 tests) 295ms
+ ✓ tests/unit/resource-uri.test.ts (35 tests) 134ms
+ ✓ tests/unit/binding.test.ts (104 tests) 132ms
+ ✓ tests/unit/cli-exit-code.test.ts (7 tests) 7ms
+ ✓ tests/unit/smoke.test.ts (1 test) 4ms
+ ✓ tests/integration/verdict-fault.test.ts (13 tests) 8472ms
+     ✓ fixed TR-17 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION  2220ms
+     ✓ fixed TR-18 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION  2598ms
+     ✓ fixed TR-19 via the real CLI → exit 0, verdict BLOCK_INVALID_CONFIGURATION  2101ms
+     ✓ defective TR-17 via the real CLI → exit 1, verdict LEAK_DETECTED  1378ms
+ ✓ tests/unit/report.test.ts (25 tests) 12315ms
+     ✓ accepts a legal full-suite report  695ms
+     ✓ rejects a report with a missing field  400ms
+     ✓ rejects a scenario row with a missing verdict  324ms
+     ✓ rejects wrong types and wrong literals, never coercing them  414ms
+     ✓ rejects a hand-edited summary that disagrees with its rows (F-05)  463ms
+     ✓ accepts a report whose summary is consistent with a LEAK row (F-05)  402ms
+     ✓ writes 20 complete scenario rows and reads them back  1100ms
+     ✓ refuses to write when the serialized report contains a token  993ms
+     ✓ renders a self-contained report with no token plaintext and no external references  814ms
+     ✓ defective TR-20 exits non-zero with LEAK_DETECTED  1427ms
+     ✓ defective TR-15 exits 1 with REAUTH_BYPASSED, not LEAK_DETECTED (ADR-001)  756ms
+     ✓ defective TR-17 exits 1 with LEAK_DETECTED (BLOCK no longer hides the leak, ADR-001)  582ms
+     ✓ defective TR-01 exits 0 and prints no exit-1 note (F-10)  439ms
+     ✓ fixed TR-20 exits 0 and report --latest --format html writes a file  685ms
+     ✓ report --latest with no recorded run exits 2  324ms
+     ✓ gemini-cli exits 3 (UNSUPPORTED_VERSION, never faked as supported)  344ms
+     ✓ unknown adapter and unknown suite exit 2  543ms
+     ✓ run --output writes the report into the given directory  339ms
+     ✓ clean --run latest via the CLI removes the run and exits 0, then exits 2  989ms
+
+ Test Files  8 passed (8)
+      Tests  298 passed (298)
+   Start at  20:49:07
+   Duration  13.57s (transform 1.60s, setup 0ms, import 2.62s, tests 23.06s, environment 1ms)
+

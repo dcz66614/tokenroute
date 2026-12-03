@@ -1,0 +1,12 @@
+npm-ci=0
+typecheck=0
+verify-privacy-first-run=1 ((d) only: no run report in fresh worktree; a/b 0 hits in 594 files)
+vitest=0 (312/312)
+verify-privacy-after-vitest=0 (603 files, 0 hits)
+verify-privacy-prefix-control=0 (596 files, 0 hits; pre-fix script, same file set)
+verify-privacy-final-06=0 (611 files, 0 hits)
+verify-privacy-final-07=0 (616 files, 28930 lines, template 53, 0 hits)
+grep-concrete-tr_fake_<id>_<16hex>=0
+grep-literal-tr_fake_=112 (final re-check; all classified, 0 concrete; see report §5)
+grep-release-concrete=0
+grep-release-literal=0

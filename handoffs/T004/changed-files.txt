@@ -1,0 +1,5 @@
+src/adapters/adapter-contract.ts
+src/adapters/simulator/index.ts
+src/cli/index.ts
+src/fixtures/scenarios.ts
+tests/adapters/simulator.test.ts

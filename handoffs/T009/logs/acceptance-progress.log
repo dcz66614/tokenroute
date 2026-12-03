@@ -1,0 +1,5 @@
+=== T009 acceptance run, 2026-12-03T19:31:01Z ===
+verify:offline exit=0
+verify:privacy exit=0
+npm test exit=0
+build exit=0

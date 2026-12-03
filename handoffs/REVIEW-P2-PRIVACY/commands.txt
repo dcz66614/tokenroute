@@ -1,0 +1,17 @@
+cd /home/hatch/workspace/projects/P038-tokenroute-review-p2-privacy
+git worktree add /home/hatch/workspace/projects/P038-tokenroute-review-p2-privacy -b review-p2-privacy 5d142f9c239035b0f76bccd6e8b8a6d9c6a26c27
+git diff c85bcd2..5d142f9 --stat
+git diff c85bcd2..3fc8ae0
+git diff c85bcd2..5d142f9 --stat -- release/
+npm ci
+npm run typecheck
+npm run verify:privacy
+TOKENROUTE_GEMINI_CLI_SRC=/home/hatch/workspace/projects/P038-tokenroute-t005-gemini-copy npm test
+npm run verify:privacy
+grep -rE 'tr_fake_[A-Za-z0-9-]+_[0-9a-f]{16}' evidence handoffs docs review src tests scripts .tokenroute/runs README.md SECURITY.md THIRD_PARTY_NOTICES.md PROGRESS.md
+grep -r 'tr_fake_TR-' evidence handoffs docs review src tests scripts .tokenroute/runs README.md SECURITY.md THIRD_PARTY_NOTICES.md PROGRESS.md
+grep -r 'tr_fake_' evidence handoffs docs review src tests scripts .tokenroute/runs README.md SECURITY.md THIRD_PARTY_NOTICES.md PROGRESS.md
+grep -rE 'tr_fake_[A-Za-z0-9-]+_[0-9a-f]{16}' release/
+grep -r 'tr_fake_' release/
+# pre-fix control: copy worktree (excl .git, node_modules) to scratch, revert scripts/verify-privacy.ts to c85bcd2, symlink node_modules, run tsx scripts/verify-privacy.ts
+npm run verify:privacy

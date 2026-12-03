@@ -1,0 +1,20 @@
+# P038-T005 REBASE — Exit codes
+
+| # | Command | Exit |
+|---|---|---|
+| 00 | git worktree add -b t005-rebased … cf84a02 | 0 |
+| 01 | git rebase 7eda4d3 | 0 (no conflict; see handoff.md §1) |
+| 02 | npm ci (194 packages) | 0 |
+| 03 | npm run typecheck | 0 |
+| 04 | npm test (TOKENROUTE_GEMINI_CLI_SRC set) | 0 — 312/312 passed |
+| 05 | npm test (env var unset) | 0 — 303 passed / 9 skipped |
+| 06 | npm run test:integration | 0 — 23/23 |
+| 07 | npm run test:e2e | 0 — 9/9 |
+| 08 | npm run build | 0 |
+| 09 | npm run verify:offline | 0 — PASS (a–d) |
+| 10 | npm run verify:privacy | 0 — PASS, 0 hits in 534 files |
+| 11 | tokenroute run --adapter simulator --suite TR-ALL | 0 — 20/20 matched |
+| 12 | tokenroute run --adapter simulator-defective --suite TR-ALL | 1 — 20/20 matched |
+| 13 | tokenroute run --adapter gemini-cli --gemini-cli-src <copy> --suite TR-ALL | 1 — 20/20 matched |
+| 14 | tokenroute run --adapter gemini-cli --gemini-cli-src <copy> --suite TR-20 | 1 — 1/1 LEAK_DETECTED |
+| 15 | tokenroute run --adapter gemini-cli --suite TR-20 (no --gemini-cli-src) | 3 — UNSUPPORTED_VERSION |

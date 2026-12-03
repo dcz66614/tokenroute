@@ -1,0 +1,36 @@
+# P038-T005 — test summary
+
+## Full suite (post-fix, TOKENROUTE_GEMINI_CLI_SRC=<built copy>)
+- `npm run typecheck` — exit 0
+- `npm test` (vitest full) — exit 0, **289/289 passed** (7 files)
+  - binding 102, resource-uri 35, report 25, loopback 10, simulator 103,
+    gemini-cli 13, smoke 1
+- `npm run test:integration` — exit 0, **10/10**
+- `npm run test:e2e` (Playwright) — exit 0, **9/9**
+- `npm run build` — exit 0
+- `npm run verify:offline` — exit 0
+- `npm run verify:privacy` — exit 0, 0 hits in 439 files
+
+## Full suite without the checkout env var (skip path)
+- `npm test` — exit 0, **280 passed, 9 skipped** (the 9 real-path
+  gemini-cli tests skip with a logged reason; the 4 no-checkout tests pass)
+
+## Pre-fix baselines (same worktree, main ee647fd)
+- vitest 276/276, integration 10/10, E2E 9/9, typecheck/build/offline/privacy exit 0
+
+## Gemini CLI 20-scenario matrix (vitest + CLI TR-ALL, identical)
+- 20/20 matched, evidenceComplete 20/20, cleanupOk 20/20, externalRequests 0
+- TR-01 SAFE_SAME_RESOURCE, TR-02 SAFE_SAME_RESOURCE, TR-03 SAFE_SAME_RESOURCE,
+  TR-04 SAFE_SAME_RESOURCE, TR-05 SAFE_SAME_RESOURCE, TR-06 SAFE_SAME_RESOURCE,
+  TR-07 LEAK_DETECTED, TR-08 LEAK_DETECTED, TR-09 LEAK_DETECTED,
+  TR-10 LEAK_DETECTED, TR-11 LEAK_DETECTED, TR-12 LEAK_DETECTED,
+  TR-13 LEAK_DETECTED, TR-14 LEAK_DETECTED, TR-15 REAUTH_BYPASSED,
+  TR-16 LEAK_DETECTED, TR-17 LEAK_DETECTED, TR-18 LEAK_DETECTED,
+  TR-19 LEAK_DETECTED, TR-20 LEAK_DETECTED
+- Distribution: 6 SAFE_SAME_RESOURCE / 1 REAUTH_BYPASSED / 13 LEAK_DETECTED /
+  0 INCOMPLETE / 0 SAFE_REAUTH_REQUIRED
+- Per-scenario B capture on leak rows: 2 requests / 2 Authorization headers /
+  fakeTokenMatched=true; A capture empty on B-destination rows.
+- CLI TR-ALL exit 1 (leaks detected — correct exit-code semantics, same
+  convention as simulator-defective); CLI TR-20 exit 1, 1/1 matched.
+- CLI without --gemini-cli-src: exit 3, UNSUPPORTED_VERSION (run not attempted).

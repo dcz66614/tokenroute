@@ -1,0 +1,4 @@
+F-07 presentIssuer(' '): " "
+F-07 one-sided whitespace issuerCheck: MISMATCHED action: REAUTH_REQUIRED
+F-07 both-sided whitespace issuerCheck: MISMATCHED action: REAUTH_REQUIRED
+F-08 record THREW: fake-token: cannot fingerprint an empty token

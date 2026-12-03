@@ -1,0 +1,18 @@
+# FIX-P2 运行过的命令（按执行顺序；退出码见 exit-codes.txt）
+
+cd /home/hatch/workspace/projects/P038-tokenroute-fix-p2
+npm ci
+npx tsx /tmp/fixp2-repro.mts            # F-07/F-08 复现（修前）与验证（修后）
+npx tsx /tmp/fixp2-repro-f05.mts        # F-05 复现（修前）与验证（修后）
+npm run tokenroute -- run --adapter simulator --suite TR-ALL        # 基线，exit 0
+npm run tokenroute -- run --adapter gemini-cli --suite TR-20        # 基线，exit 3
+npm run typecheck
+npm test
+npm run test:integration
+npm run test:e2e
+npm run verify:offline
+npm run verify:privacy
+npm run build
+npm run tokenroute -- run --adapter simulator --suite TR-ALL        # 终验，exit 0
+npm run tokenroute -- run --adapter simulator-defective --suite TR-20  # 终验，exit 1
+npm run tokenroute -- run --adapter bogus --suite TR-ALL            # 终验，exit 2

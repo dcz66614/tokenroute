@@ -1,0 +1,21 @@
+cd /home/hatch/workspace/projects/P038-tokenroute
+git checkout -b t001-environment-skeleton
+node -v; npm -v; node -p "process.platform + ' ' + process.arch"
+git --version; uname -a; head -n 3 /proc/meminfo
+grep -m1 "model name" /proc/cpuinfo; nproc
+df -h /home/hatch/workspace; df -h /
+git clone --depth 1 https://github.com/google-gemini/gemini-cli ~/workspace/test-targets/gemini-cli
+npm install            (x2, failed: arborist edgesOut TypeError — see T001.md §2)
+npm install --legacy-peer-deps
+npx playwright install chromium
+node -e "chromium.launch() smoke test (playwright)"
+npm ci --legacy-peer-deps
+npm run typecheck      (first run failed TS2769; fixed vite.config.ts import; re-run passed)
+npm test
+npm run build          (first run failed TS2769; re-run passed)
+npm run tokenroute -- --help
+npm run verify:offline
+npm run verify:privacy
+npm ci                 (plain, plan-exact acceptance command; re-run after fix)
+node -e "lockfile license scan (direct + transitive)"
+sha256sum package-lock.json

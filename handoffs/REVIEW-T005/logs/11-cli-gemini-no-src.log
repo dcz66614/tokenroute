@@ -1,0 +1,5 @@
+
+> tokenroute@0.1.0 tokenroute
+> tsx src/cli/index.ts run --adapter gemini-cli --suite TR-20
+
+tokenroute: adapter gemini-cli is unsupported without a checkout: UNSUPPORTED_VERSION — pass --gemini-cli-src <verified-checkout>, and the run was not attempted.

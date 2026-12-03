@@ -1,0 +1,4 @@
+typecheck=0
+adapter-with-env=0
+adapter-no-env=0
+full-vitest=0
